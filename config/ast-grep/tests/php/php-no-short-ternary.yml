@@ -1,0 +1,23 @@
+id: php-no-short-ternary
+
+valid:
+  - |
+    <?php
+
+    $limit = $options['limit'] ?? self::DEFAULT_LIMIT;
+  - |
+    <?php
+
+    $label = $isPaid ? 'paid' : 'refunded';
+
+invalid:
+  - |
+    <?php
+
+    $name = $profile->name ?: 'guest';
+  - |
+    <?php
+
+    return $this->apiKey ?: null;
+  - |
+    <?php $user = User::query()->first() ?: new User();

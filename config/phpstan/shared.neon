@@ -1,0 +1,20 @@
+includes:
+    - disallowed.neon
+
+parameters:
+    level: 10
+
+    noImplicitQueryBuilderCall: true
+    noUnnecessaryEnumerableToArrayCalls: true
+    checkModelProperties: true
+    checkModelMethodVisibility: true
+    checkConfigTypes: true
+    checkUniqueJobUniqueId: true
+    checkJobSerializesModels: true
+    checkBatchedJobIsBatchable: true
+    checkBatchableJobChecksCancellation: true
+    checkDispatchInTransactionAfterCommit: true
+
+    strictRules:
+        disallowedShortTernary: false
+        dynamicCallOnStaticMethod: false

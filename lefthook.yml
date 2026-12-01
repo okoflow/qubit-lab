@@ -1,0 +1,14 @@
+$schema: https://raw.githubusercontent.com/evilmartians/lefthook/v2.1.14/schema.json
+
+pre-commit:
+  jobs:
+    - name: format-and-lint
+      run: sh scripts/pre-commit.sh {staged_files}
+      glob: '*.{php,ts,tsx,json,jsonc,css}'
+      stage_fixed: true
+
+pre-push:
+  parallel: true
+  jobs:
+    - name: lint-types-unused-duplicates-arch
+      run: sh scripts/pre-push.sh

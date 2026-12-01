@@ -1,0 +1,16 @@
+rule:
+  kind: conditional_expression
+  not:
+    has:
+      pattern: $BODY
+      field: body
+
+id: php-no-short-ternary
+language: php
+
+message: The short ternary compares loosely; outside config/ choose the value with an explicit condition or ??.
+note: 'laravel-backend: php-no-short-ternary'
+severity: error
+
+files:
+  - '{app,bootstrap,routes,tests}/**/*.php'

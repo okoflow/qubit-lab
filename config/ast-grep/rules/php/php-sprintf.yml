@@ -1,0 +1,41 @@
+rule:
+  any:
+    - all:
+        - pattern: $LEFT . $RIGHT
+        - not:
+            inside:
+              pattern: $OUTER . $INNER
+        - not:
+            all:
+              - has:
+                  matches: php-string-literal
+                  field: left
+              - has:
+                  matches: php-string-literal
+                  field: right
+    - kind: encapsed_string
+      has:
+        not:
+          matches: php-string-text
+utils:
+  php-string-literal:
+    any:
+      - kind: string
+      - kind: encapsed_string
+  php-string-text:
+    any:
+      - kind: string_content
+      - kind: escape_sequence
+      - regex: ^["{}]$
+
+id: php-sprintf
+language: php
+
+message: Build strings with sprintf('… %s …', $a), not concatenation or "{$x}" interpolation; join lists with implode(', ', $items).
+note: 'laravel-backend: php-sprintf'
+severity: error
+
+files:
+  - config/**/*.php
+  - rector.php
+  - '{app,bootstrap,config,routes,tests}/**/*.php'

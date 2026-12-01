@@ -1,0 +1,70 @@
+id: php-sprintf
+
+valid:
+  - |
+    <?php
+
+    $scope = sprintf('mcp:%s', $product->value);
+  - |
+    <?php
+
+    $line = implode(', ', $items);
+  - |
+    <?php
+
+    $name = Str::squish(implode(' ', [$first, $last]));
+  - |
+    <?php
+
+    $path = sprintf('%s/../../config/rector/shared.php', __DIR__);
+  - |
+    <?php
+
+    $message = 'first part '
+        .'second part';
+  - |
+    <?php
+
+    $message = sprintf('Entry %s', $entry->id);
+  - |
+    <?php
+
+    $message = "plain text";
+  - |
+    <?php
+
+    $message = "line with a newline\n";
+
+invalid:
+  - |
+    <?php
+
+    $scope = 'mcp:'.$product->value;
+  - |
+    <?php
+
+    $key = $prefix.$entry->id;
+  - |
+    <?php
+
+    $path = base_path().'/storage';
+  - |
+    <?php
+
+    $html = '<p>'.fake()->paragraph().'</p>';
+  - |
+    <?php
+
+    $path = __DIR__.'/../../config/rector/shared.php';
+  - |
+    <?php
+
+    $message = "Entry {$entry->id}";
+  - |
+    <?php
+
+    $message = "Entry $id";
+  - |
+    <?php
+
+    $path = "{$directory}/{$file}";

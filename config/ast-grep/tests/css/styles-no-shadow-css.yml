@@ -1,0 +1,14 @@
+id: styles-no-shadow-css
+
+valid:
+  - '.card { border: 1px solid var(--ui-border); }'
+  - ':root { --ui-radius-card: 1rem; }'
+  - '.panel { border-color: var(--ui-border); background: var(--ui-surface-raised); }'
+  - '@theme { --shadow-*: initial; --inset-shadow-*: initial; --drop-shadow-*: initial; }'
+  - '.card { box-shadow: none; }'
+
+invalid:
+  - '.card { box-shadow: 0 1px 2px rgb(0 0 0 / 10%); }'
+  - '@theme { --shadow-elevation-raised: 0 1px 2px black; }'
+  - ':root { --inset-shadow-elevation-frame: inset 0 0 0 1px black; }'
+  - '@theme { --drop-shadow-soft: 0 1px 2px black; }'

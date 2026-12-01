@@ -1,0 +1,15 @@
+{
+  "$schema": "https://www.schemastore.org/tsconfig",
+  "compilerOptions": {
+    "noUnusedLocals": false,
+    "noUnusedParameters": false,
+    "allowUnusedLabels": null,
+    "noFallthroughCasesInSwitch": false,
+    "allowUnreachableCode": null,
+    "noUncheckedIndexedAccess": false
+  },
+  "extends": [
+    "@tsconfig/bases/strictest",
+    "@tsconfig/bases/vite-react"
+  ]
+}

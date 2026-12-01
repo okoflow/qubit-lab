@@ -1,0 +1,16 @@
+includes:
+    - shared.neon
+
+parameters:
+    paths:
+        - %currentWorkingDirectory%/app/
+        - %currentWorkingDirectory%/bootstrap/app.php
+        - %currentWorkingDirectory%/config/
+        - %currentWorkingDirectory%/routes/
+        - %currentWorkingDirectory%/tests/
+
+    excludePaths:
+        - %currentWorkingDirectory%/config/rector/
+
+    configDirectories:
+        - %currentWorkingDirectory%/config/

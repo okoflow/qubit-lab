@@ -1,0 +1,29 @@
+id: ts-full-words
+
+valid:
+  - 'const AdsenseBlock = ({ client }: AdsenseBlockProps) => { return client; };'
+  - const MILLISECONDS_PER_SECOND = 1000;
+  - const navigation = [];
+  - const status = "idle";
+  - const address = parseAddress(value);
+  - 'type StatisticValueProps = { label: string };'
+  - const target = new URL(href, URL_BASE);
+  - target.searchParams.set(CONVERSATION_PARAMETER, conversationId);
+  - 'const classNames = { nav: "flex" };'
+  - const { prevState } = foreignApi();
+  - import { AdSlot } from "vendor/ads";
+
+invalid:
+  - const AdSlot = () => { return null; };
+  - const renderAd = createRenderer();
+  - const POLL_MS = 2000;
+  - const params = new URLSearchParams(query);
+  - 'type StatValueProps = { label: string };'
+  - 'type PaginationLabels = { nav: string };'
+  - 'interface ImgProps { src: string }'
+  - function adSource() { return null; }
+  - class NavBar {}
+  - class Connection { private prevLevel = 0; }
+  - 'const toggle = (prev: boolean) => { return !prev; };'
+  - 'const measure = (value?: number, descOrder?: boolean) => { return value; };'
+  - const timeoutMs = 300;

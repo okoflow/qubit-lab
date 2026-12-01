@@ -1,0 +1,5 @@
+<svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+  <title>Qubit Lab</title>
+  <circle cx="16" cy="16" fill="none" r="11" stroke="#1a8f99" stroke-width="3" />
+  <circle cx="16" cy="16" fill="#d9a62e" r="4" />
+</svg>

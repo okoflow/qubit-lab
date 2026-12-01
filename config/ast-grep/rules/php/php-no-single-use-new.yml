@@ -1,0 +1,41 @@
+rule:
+  kind: expression_statement
+  has:
+    kind: assignment_expression
+    all:
+      - has:
+          pattern: $VAR
+          kind: variable_name
+          field: left
+      - has:
+          kind: object_creation_expression
+          field: right
+  precedes:
+    kind: return_statement
+    has:
+      has:
+        pattern: $VAR
+        stopBy:
+          not:
+            matches: php-member-link
+        field: object
+      matches: php-member-link
+    stopBy: neighbor
+utils:
+  php-member-link:
+    any:
+      - kind: member_call_expression
+      - kind: nullsafe_member_call_expression
+      - kind: member_access_expression
+      - kind: nullsafe_member_access_expression
+
+id: php-no-single-use-new
+language: php
+
+message: An object read once right after creation gets no variable; return new X()->method().
+note: 'laravel-backend: php-no-single-use-new'
+severity: error
+
+files:
+  - config/**/*.php
+  - '{app,bootstrap,config,routes,tests}/**/*.php'

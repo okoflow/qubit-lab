@@ -1,0 +1,68 @@
+id: php-no-comments
+
+valid:
+  - |
+    <?php
+
+    /** @return list<EntryData> */
+    public function entries(): array {}
+  - |
+    <?php
+
+    /**
+     * @param  list<string>  $names
+     */
+    public function rename(array $names): void {}
+  - |
+    <?php
+
+    declare(strict_types=1);
+
+    final class EntryQuery {}
+  - |
+    <?php
+
+    #[Table('entries')]
+    final class Entry extends Model {}
+  - |
+    <?php /** @mixin IdeHelperEntry */ final class Entry {}
+  - |
+    <?php /** @param Application $app */ function configure($app): void {}
+  - |
+    <?php /** @return array{
+     * name: string,
+     * count: int,
+     * } */ function payload(): array {}
+  - |
+    <?php /** @return array{'@see': string} */ function metadata(): array {}
+
+invalid:
+  - |
+    <?php
+
+    // check the budget
+    $budget = $this->budget();
+  - |
+    <?php
+
+    # old approach
+    $entries = $this->entries();
+  - |
+    <?php
+
+    $entries = $this->entries(); /* temporary */
+  - |
+    <?php
+
+    /**
+     * Collects the user's journal entries.
+     */
+    final class JournalQuery {}
+  - |
+    <?php /** Arbitrary prose. @see Something */ final class Doc {}
+  - |
+    <?php /** Arbitrary prose. @return string */ function value(): string {}
+  - |
+    <?php /** @return string
+     * @deprecated Use another method.
+     */ function value(): string {}

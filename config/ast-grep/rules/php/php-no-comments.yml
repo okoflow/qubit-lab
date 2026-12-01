@@ -1,0 +1,16 @@
+rule:
+  kind: comment
+  any:
+    - not:
+        regex: ^/\*\*(?:\s|\*)*@(?:(?:phpstan-|psalm-)?(?:return|param(?:-out|-closure-this)?|var|template(?:-covariant|-contravariant)?|mixin|use|extends|implements|property(?:-read|-write)?|method|type|import-type|assert(?:-if-true|-if-false)?|self-out|this-out|require-extends|require-implements))\b
+    - regex: '(?m)(?:^/\*\*\s*|^\s*\*\s*)@(?:see|internal|deprecated|throws|inheritDoc|author|copyright|license|version|since|todo|link)\b'
+
+id: php-no-comments
+language: php
+
+message: No comments in code; PHPDoc starts with a type annotation and adds only what native types cannot express.
+note: 'laravel-backend: php-no-comments'
+severity: error
+
+files:
+  - '{app,bootstrap,config,routes,tests}/**/*.php'

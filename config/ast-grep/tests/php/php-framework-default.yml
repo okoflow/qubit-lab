@@ -1,0 +1,77 @@
+id: php-framework-default
+
+valid:
+  - |
+    <?php
+
+    $key = Arr::first($keys, fn (string $key): bool => $key !== '', 'fallback');
+  - |
+    <?php
+
+    $plan = Arr::first($plans);
+  - |
+    <?php
+
+    $url = $alternates[$locale] ?? array_first($alternates);
+  - |
+    <?php
+
+    if (blank($this->key)) {
+        throw new MissingKey;
+    }
+  - |
+    <?php
+
+    $parts = array_filter($parts, filled(...));
+  - |
+    <?php
+
+    $ready = $value !== null && $other !== '';
+  - |
+    <?php
+
+    $line = sprintf('%s: %s', $suggestion->title, $suggestion->hint);
+  - |
+    <?php
+
+    $key = sprintf('ip:%s', IpPrefix::of($ip) ?? $ip);
+  - |
+    <?php
+
+    $label = $field->label ?? '';
+
+invalid:
+  - |
+    <?php
+
+    $key = Arr::first($keys, fn (string $key): bool => $key !== '') ?? 'fallback';
+  - |
+    <?php
+
+    $chunk = Arr::first($safety, $matches) ?? Arr::first($safety);
+  - |
+    <?php
+
+    if ($this->key === null || $this->key === '') {
+        throw new MissingKey;
+    }
+  - |
+    <?php
+
+    $parts = array_filter($parts, static fn (?string $part): bool => $part !== null && $part !== '');
+  - |
+    <?php
+
+    $empty = $value === '' || $value === null;
+  - |
+    <?php
+
+    $name = sprintf('%s:%s', $input->title, $input->summary ?? '');
+  - |
+    <?php
+
+    $line = sprintf('%d items', $count ?? 0);
+  - |
+    <?php
+
+    $line = sprintf("%s", $hint ?? "");

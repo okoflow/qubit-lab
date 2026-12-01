@@ -1,0 +1,29 @@
+rule:
+  any:
+    - kind: type_alias_declaration
+      has:
+        any:
+          - kind: nested_type_identifier
+            regex: ^App\.
+          - kind: array_type
+            has:
+              kind: nested_type_identifier
+              regex: ^App\.
+        field: value
+    - has:
+        kind: type_identifier
+        regex: Data$
+        field: name
+      any:
+        - kind: type_alias_declaration
+        - kind: interface_declaration
+
+id: types-generated-by-name
+language: Tsx
+
+message: Use a generated type by its App.* name; an alias hides where the data shape comes from, the *Data name belongs to the generator, and there is no handwritten copy of a server shape.
+note: 'frontend-fsd: types-generated-by-name'
+severity: error
+
+files:
+  - resources/js/**/*.{ts,tsx}

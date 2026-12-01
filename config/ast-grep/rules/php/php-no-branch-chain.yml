@@ -1,0 +1,30 @@
+rule:
+  any:
+    - all:
+        - pattern: $LEFT ?? $RIGHT
+        - has:
+            any:
+              - pattern: $FIRST ?? $SECOND
+              - kind: parenthesized_expression
+                has:
+                  pattern: $FIRST ?? $SECOND
+                  stopBy:
+                    not:
+                      kind: parenthesized_expression
+    - kind: conditional_expression
+      inside:
+        kind: conditional_expression
+        stopBy:
+          not:
+            kind: parenthesized_expression
+
+id: php-no-branch-chain
+language: php
+
+message: One branch per expression; split a ?? chain into named steps or an if, and use match for three or more branches.
+note: 'laravel-backend: php-no-branch-chain'
+severity: error
+
+files:
+  - config/**/*.php
+  - '{app,bootstrap,config,routes,tests}/**/*.php'

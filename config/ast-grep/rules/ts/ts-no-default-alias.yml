@@ -1,0 +1,29 @@
+rule:
+  kind: export_statement
+  inside:
+    kind: program
+    has:
+      kind: lexical_declaration
+      has:
+        kind: variable_declarator
+        all:
+          - has:
+              pattern: $NAME
+              field: name
+          - has:
+              kind: identifier
+              field: value
+  has:
+    pattern: $NAME
+    kind: identifier
+    field: value
+
+id: ts-no-default-alias
+language: Tsx
+
+message: A default export exposes the component under its own name; an alias constant adds nothing, and a module page lives in the package registry.
+note: 'frontend-fsd: ts-no-default-alias'
+severity: error
+
+files:
+  - resources/js/pages/**/index.tsx

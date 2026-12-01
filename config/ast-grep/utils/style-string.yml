@@ -1,0 +1,21 @@
+id: style-string
+language: Tsx
+
+rule:
+  kind: string_fragment
+  any:
+    - inside:
+        matches: class-name-attribute
+        stopBy: end
+    - inside:
+        kind: call_expression
+        has:
+          regex: ^(cn|cva)$
+          field: function
+        stopBy: end
+    - inside:
+        kind: variable_declarator
+        has:
+          regex: (ClassName|ClassNames|Classes|Variants|Styles?)$
+          field: name
+        stopBy: end

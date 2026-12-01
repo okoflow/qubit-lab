@@ -1,0 +1,30 @@
+rule:
+  kind: program
+  has:
+    matches: module-body
+utils:
+  module-body:
+    any:
+      - kind: export_statement
+      - kind: lexical_declaration
+      - kind: variable_declaration
+      - kind: function_declaration
+      - kind: class_declaration
+      - kind: type_alias_declaration
+      - kind: interface_declaration
+      - kind: enum_declaration
+
+id: fsd-no-segmentless-slice
+language: Tsx
+
+message: Declarations of a flat slice live in a ui, model, api, lib or config segment; only the public index.ts stays at the slice root, and a layer has no index. File placement in nested pages is checked in review.
+note: 'frontend-fsd: fsd-no-segmentless-slice'
+severity: error
+
+files:
+  - resources/js/{pages,widgets,features,entities}/index.{ts,tsx}
+  - resources/js/{widgets,features,entities}/*/*.{ts,tsx}
+
+ignores:
+  - resources/js/{widgets,features,entities}/*/index.{ts,tsx}
+  - resources/js/*/*/*/**

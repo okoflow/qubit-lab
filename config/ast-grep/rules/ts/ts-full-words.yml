@@ -1,0 +1,55 @@
+rule:
+  any:
+    - kind: identifier
+      inside:
+        any:
+          - kind: variable_declarator
+          - kind: function_declaration
+          - kind: enum_declaration
+          - kind: required_parameter
+          - kind: optional_parameter
+          - kind: catch_clause
+          - kind: arrow_function
+        field: name
+    - kind: identifier
+      inside:
+        any:
+          - kind: required_parameter
+          - kind: optional_parameter
+        field: pattern
+    - kind: identifier
+      inside:
+        any:
+          - kind: catch_clause
+          - kind: arrow_function
+        field: parameter
+    - kind: type_identifier
+      inside:
+        any:
+          - kind: class_declaration
+          - kind: type_alias_declaration
+          - kind: interface_declaration
+        field: name
+    - kind: property_identifier
+      inside:
+        any:
+          - kind: method_definition
+          - kind: public_field_definition
+          - kind: property_signature
+        field: name
+  matches: shortened
+utils:
+  shortened:
+    regex: (^|[a-z0-9])(Ad|Nav|Stat|Btn|Msg|Img|Cfg|Ctx|Idx|Prev|Desc|Param|Ms)s?([A-Z0-9]|$)|^(ad|nav|stat|btn|msg|img|cfg|ctx|idx|prev|desc|param|ms)s?([A-Z0-9]|$)|(^|_)(AD|NAV|STAT|BTN|MSG|IMG|CFG|CTX|IDX|PREV|DESC|PARAM|MS)S?(_|$)
+
+id: ts-full-words
+language: Tsx
+
+message: Names use full words; replace an abbreviation from the project dictionary with its full form.
+note: 'design-system: ts-full-words'
+severity: error
+
+files:
+  - resources/js/**/*.{ts,tsx}
+
+ignores:

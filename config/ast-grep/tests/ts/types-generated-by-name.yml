@@ -1,0 +1,20 @@
+id: types-generated-by-name
+
+valid:
+  - 'type ReceiptListProps = { invoices: App.Billing.Data.Pages.SubscriptionPageData["invoices"] };'
+  - 'type Starter = { key: string; text: string };'
+  - type IdentityKey = "firstName" | "lastName";
+  - type Row = Pick<App.Profile.Data.Inputs.ProfileInputData, "firstName">;
+  - type Invoices = App.Billing.Data.Pages.SubscriptionPageData["invoices"];
+  - 'type EntryCardProps = { entry: App.Journal.Data.EntryData };'
+  - 'type FilterState = { query: string; page: number };'
+  - 'const entry: App.Journal.Data.EntryData = page.props.entry;'
+  - 'type EntryFormState = { draft: string };'
+
+invalid:
+  - type ChapterInput = App.Book.Data.Inputs.ChapterInputData;
+  - type WalletProps = App.Wallet.Data.Pages.WalletPageData;
+  - type ChapterRows = App.Book.Data.Views.ChapterData[];
+  - 'type EntryData = { id: string; body: string };'
+  - 'type JournalPageData = { entries: EntryData[] };'
+  - 'interface ReportPageData { title: string }'

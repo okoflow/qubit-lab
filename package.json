@@ -1,0 +1,63 @@
+{
+  "$schema": "https://www.schemastore.org/package.json",
+  "name": "qubit-lab",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "build": "vite build && vite build --ssr",
+    "check": "bun run lint:ast && ultracite check",
+    "dev": "vite dev",
+    "fix": "bun run fix:ast && ultracite fix",
+    "fix:ast": "ast-grep scan --update-all --report-style short",
+    "lint:ast": "bun run test:ast && ast-grep scan --report-style short",
+    "lint:duplication": "jscpd --no-tips --config .jscpd.json && jscpd --no-tips --config .jscpd.frontend.json",
+    "lint:unused": "knip-bun && knip-bun --production --include exports,types",
+    "og": "bun tools/og.ts",
+    "smoke": "bun tools/smoke.tsx",
+    "test": "bun test",
+    "test:ast": "ast-grep test --skip-snapshot-tests",
+    "types:check": "tsc -p config/typescript/tsconfig.tooling.json && tsc"
+  },
+  "dependencies": {
+    "@inertiajs/react": "3.7.1",
+    "@react-three/drei": "10.7.7",
+    "@react-three/fiber": "9.5.0",
+    "@react-three/postprocessing": "3.2.2",
+    "postprocessing": "6.39.6",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "three": "0.182.0",
+    "zustand": "5.0.9"
+  },
+  "devDependencies": {
+    "@ast-grep/cli": "0.45.3",
+    "@biomejs/biome": "2.5.14",
+    "@inertiajs/core": "3.7.1",
+    "@inertiajs/vite": "3.7.1",
+    "@laravel/vite-plugin-wayfinder": "0.1.10",
+    "@rolldown/plugin-babel": "0.2.4",
+    "@tailwindcss/vite": "4.3.3",
+    "@tsconfig/bases": "1.0.28",
+    "@types/bun": "1.3.5",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "@types/three": "0.182.0",
+    "@vitejs/plugin-react": "6.1.1",
+    "babel-plugin-react-compiler": "1.0.0",
+    "jscpd": "5.3.2",
+    "knip": "6.38.0",
+    "laravel-vite-plugin": "3.2.0",
+    "lefthook": "2.1.14",
+    "playwright-core": "1.56.1",
+    "tailwindcss": "4.3.3",
+    "typescript": "7.0.2",
+    "ultracite": "7.12.0",
+    "vite": "8.3.1"
+  },
+  "packageManager": "bun@1.3.14",
+  "trustedDependencies": [
+    "@ast-grep/cli"
+  ]
+}

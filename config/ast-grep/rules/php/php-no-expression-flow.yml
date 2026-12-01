@@ -1,0 +1,102 @@
+rule:
+  any:
+    - all:
+        - pattern: $LEFT ?? $RIGHT
+        - has:
+            any:
+              - matches: php-coalesce-fallback
+              - kind: parenthesized_expression
+                has:
+                  matches: php-coalesce-fallback
+                  stopBy:
+                    not:
+                      kind: parenthesized_expression
+            field: right
+    - all:
+        - any:
+            - pattern: $LEFT && $RIGHT
+            - pattern: $LEFT || $RIGHT
+            - pattern: $LEFT and $RIGHT
+            - pattern: $LEFT or $RIGHT
+        - inside:
+            kind: expression_statement
+            stopBy:
+              not:
+                kind: parenthesized_expression
+        - has:
+            any:
+              - matches: php-flow-effect
+              - kind: parenthesized_expression
+                has:
+                  matches: php-flow-effect
+                  stopBy:
+                    not:
+                      kind: parenthesized_expression
+            field: right
+    - kind: conditional_expression
+      has:
+        any:
+          - kind: throw_expression
+          - kind: parenthesized_expression
+            has:
+              kind: throw_expression
+              stopBy:
+                not:
+                  kind: parenthesized_expression
+    - kind: expression_statement
+      has:
+        all:
+          - matches: php-write-call
+          - any:
+              - kind: nullsafe_member_call_expression
+              - has:
+                  matches: php-nullsafe-link
+                  stopBy:
+                    not:
+                      matches: php-chain-link
+utils:
+  php-chain-link:
+    any:
+      - kind: member_call_expression
+      - kind: nullsafe_member_call_expression
+      - kind: member_access_expression
+      - kind: nullsafe_member_access_expression
+  php-coalesce-fallback:
+    any:
+      - kind: throw_expression
+      - kind: assignment_expression
+      - kind: object_creation_expression
+      - kind: function_call_expression
+        has:
+          regex: ^(abort|abort_if|abort_unless|redirect|to_route|response)$
+          field: function
+  php-flow-effect:
+    any:
+      - kind: function_call_expression
+      - kind: member_call_expression
+      - kind: scoped_call_expression
+      - kind: nullsafe_member_call_expression
+      - kind: throw_expression
+      - kind: assignment_expression
+  php-nullsafe-link:
+    any:
+      - kind: nullsafe_member_call_expression
+      - kind: nullsafe_member_access_expression
+  php-write-call:
+    has:
+      regex: ^(save|saveQuietly|update|updateQuietly|delete|deleteQuietly|forceDelete|restore|fill|forceFill|increment|decrement|touch|push|associate|dissociate|attach|detach|sync|create)$
+      field: name
+    any:
+      - kind: member_call_expression
+      - kind: nullsafe_member_call_expression
+
+id: php-no-expression-flow
+language: php
+
+message: Write branching as an if with an early return; ??, &&, ||, the ternary and ?-> do not choose control flow, throw, or hide a write.
+note: 'laravel-backend: php-no-expression-flow'
+severity: error
+
+files:
+  - config/**/*.php
+  - '{app,bootstrap,config,routes,tests}/**/*.php'

@@ -1,0 +1,13 @@
+id: react-no-dom-prop-spread
+
+valid:
+  - <Button {...props} />
+  - <Dialog.Content {...props}>{children}</Dialog.Content>
+  - <div className={className} id={id} />
+  - <div>{[...items]}</div>
+  - <button onClick={handleClick} type="button">{label}</button>
+
+invalid:
+  - <div {...props} />
+  - <button {...rest}>{label}</button>
+  - <input className="grid" {...field} />

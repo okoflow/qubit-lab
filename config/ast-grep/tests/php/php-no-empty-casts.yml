@@ -1,0 +1,47 @@
+id: php-no-empty-casts
+
+valid:
+  - |
+    <?php
+
+    final class Favorite extends Model
+    {
+        /** @return array<string, string> */
+        protected function casts(): array
+        {
+            return [
+                'created_at' => 'immutable_datetime',
+            ];
+        }
+    }
+  - |
+    <?php
+
+    final class Favorite extends Model
+    {
+        use OwnedByUser;
+    }
+
+invalid:
+  - |
+    <?php
+
+    final class Favorite extends Model
+    {
+        /** @return array<string, string> */
+        protected function casts(): array
+        {
+            return [
+            ];
+        }
+    }
+  - |
+    <?php
+
+    final class Favorite extends Model
+    {
+        protected function casts(): array
+        {
+            return [];
+        }
+    }

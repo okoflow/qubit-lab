@@ -1,0 +1,15 @@
+rule:
+  any:
+    - regex: (^|[\s:])(inset-|drop-)?shadow(\s|$|-([^n\s]|n[^o\s]|no[^n\s]|non[^e\s]|none[^\s]))
+    - regex: (^|[\s:])outline-none(\s|$)|(^|[\s:])ring(-[0-9]+)?(\s|$)|(^|\s)outline-hidden\s.*[:\]]outline-[0-9]|[:\]]outline-[0-9].*\soutline-hidden(\s|$)
+  matches: style-string
+
+id: styles-no-shadow
+language: Tsx
+
+message: Depth comes from surface roles and borders, focus from an outline; do not use the shadow and ring utilities (Tailwind shadows), and in Tailwind 4 outline-none and outline-hidden set outline-style to none and cancel focus-visible:outline-2, so an element with a focus ring must not have them.
+note: 'design-system: styles-no-shadow'
+severity: error
+
+files:
+  - resources/js/**/*.{ts,tsx}

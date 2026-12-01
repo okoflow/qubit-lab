@@ -1,0 +1,25 @@
+rule:
+  all:
+    - pattern: $LEFT ?? $RIGHT
+    - has:
+        any:
+          - matches: ts-coalesce
+          - kind: parenthesized_expression
+            has:
+              matches: ts-coalesce
+              stopBy:
+                not:
+                  kind: parenthesized_expression
+utils:
+  ts-coalesce:
+    pattern: $FIRST ?? $SECOND
+
+id: ts-no-coalesce-chain
+language: Tsx
+
+message: A ?? chain hides branching; keep one ?? and split the rest into named steps or a function with an early return.
+note: 'design-system: ts-no-coalesce-chain'
+severity: error
+
+files:
+  - resources/js/**/*.{ts,tsx}

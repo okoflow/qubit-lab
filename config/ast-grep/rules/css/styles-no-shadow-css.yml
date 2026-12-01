@@ -1,0 +1,15 @@
+rule:
+  kind: declaration
+  regex: ^(box-shadow|--(inset-|drop-)?shadow-)
+  not:
+    regex: :\s*(initial|none);?$
+
+id: styles-no-shadow-css
+language: Css
+
+message: Depth comes from surface roles and borders; remove the box-shadow declaration or shadow token.
+note: 'design-system: styles-no-shadow-css'
+severity: error
+
+files:
+  - resources/css/**/*.css

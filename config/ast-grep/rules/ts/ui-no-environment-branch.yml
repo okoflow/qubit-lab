@@ -1,0 +1,12 @@
+rule:
+  pattern: import.meta.env.$Y
+
+id: ui-no-environment-branch
+language: Tsx
+
+message: UI does not branch on the environment; the server decides what to show and passes the result as a prop.
+note: 'design-system: ui-no-environment-branch'
+severity: error
+
+files:
+  - resources/js/**/*.{ts,tsx}

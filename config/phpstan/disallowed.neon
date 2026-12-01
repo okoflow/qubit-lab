@@ -1,0 +1,91 @@
+parameters:
+    disallowedClasses:
+        -
+            # php-http-exception-boundary
+            class:
+                - 'Illuminate\Http\Client\ConnectionException'
+                - 'Illuminate\Http\Client\RequestException'
+            message: 'HTTP client exceptions belong to Gateways; other layers receive a domain exception'
+            allowIn:
+                - */Gateways/*
+                - tests/*
+        -
+            # php-no-raw-sql
+            class: 'Illuminate\Database\Query\Builder'
+            message: 'use an Eloquent model; the query builder is for migrations only'
+            allowIn:
+                - */database/migrations/*
+
+    disallowedMethodCalls:
+        -
+            # php-no-route-defaults
+            method:
+                - 'Illuminate\Routing\Route::defaults()'
+                - 'Illuminate\Routing\Route::setDefaults()'
+            message: 'put values that are not part of the URI into the group action and read them via RouteAction, not route parameters'
+        -
+            # php-no-first-or-new
+            method: 'Illuminate\Database\Eloquent\*::firstOrNew()'
+            message: 'firstOrNew does not guard against races; use firstOrCreate or updateOrCreate with a unique index'
+        -
+            # php-no-raw-sql
+            method:
+                - 'Illuminate\Database\*\Builder::whereRaw()'
+                - 'Illuminate\Database\*\Builder::orderByRaw()'
+                - 'Illuminate\Database\*\Builder::selectRaw()'
+            message: 'use Eloquent; raw SQL is allowed only as DB::statement in a migration for a constraint Blueprint cannot express'
+        -
+            # php-no-request-validate
+            method: 'Illuminate\Http\Request::validate()'
+            message: 'validate through a Data object'
+
+    disallowedStaticCalls:
+        -
+            # php-no-raw-sql
+            method: 'Illuminate\Database\Connection::table()'
+            message: 'use an Eloquent model; DB::table is for migrations only'
+            allowIn:
+                - */database/migrations/*
+        -
+            # php-no-crypt-facade
+            method:
+                - 'Illuminate\Support\Facades\Crypt::encryptString()'
+                - 'Illuminate\Support\Facades\Crypt::decryptString()'
+            message: 'use the encrypted cast'
+
+    disallowedFunctionCalls:
+        -
+            # php-no-container-helpers
+            function:
+                - 'app()'
+                - 'resolve()'
+                - 'config()'
+            message: 'resolve the dependency through the container or #[Config]'
+            allowIn:
+                - */routes/*
+                - */routes.php
+        -
+            # php-no-abort-outside-http
+            function:
+                - 'abort()'
+                - 'abort_if()'
+                - 'abort_unless()'
+            message: 'throw a domain exception; a bare status is allowed only in HTTP code'
+            allowIn:
+                - */Http/*
+        -
+            # php-no-translation-helpers
+            function:
+                - '__()'
+                - 'trans()'
+            message: 'domain code returns a translation key; the HTTP layer or the frontend picks the text'
+            allowIn:
+                - */Http/*
+                - */Notifications/*
+        -
+            # php-no-debug-helpers
+            function:
+                - 'dd()'
+                - 'ddd()'
+                - 'dump()'
+            message: 'debug output must not stay in the code'

@@ -1,0 +1,21 @@
+rule:
+  kind: spread_element
+  inside:
+    kind: jsx_expression
+    inside:
+      has:
+        kind: identifier
+        regex: ^[a-z]
+      any:
+        - kind: jsx_opening_element
+        - kind: jsx_self_closing_element
+
+id: react-no-dom-prop-spread
+language: Tsx
+
+message: Pass explicit attributes to DOM elements; spreading a whole object into an intrinsic element leaks unknown props.
+note: 'design-system: react-no-dom-prop-spread'
+severity: error
+
+files:
+  - resources/js/**/*.tsx

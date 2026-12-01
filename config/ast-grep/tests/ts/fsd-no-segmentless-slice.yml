@@ -1,0 +1,17 @@
+id: fsd-no-segmentless-slice
+
+valid:
+  - import { EntryCard } from "./ui/entry-card";
+  - import "./entry.css";
+  - // the segment names the file's role
+  - import { EntryCard } from "@/entities/entry";
+  - // a layer has no public API
+
+invalid:
+  - export { EntryCard } from "./ui/entry-card";
+  - export const entryQueryKey = "entry";
+  - 'type EntryProps = { id: string };'
+  - 'function toEntry(row: EntryRow) { return row; }'
+  - export * from "./journal";
+  - export const layers = ["entities"];
+  - export type { EntryProps } from "./entry";

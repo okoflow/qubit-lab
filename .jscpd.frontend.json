@@ -1,0 +1,16 @@
+{
+  "minLines": 10,
+  "minTokens": 70,
+  "threshold": 1,
+  "path": [
+    "resources"
+  ],
+  "ignore": [
+    "resources/css/**"
+  ],
+  "format": [
+    "css",
+    "tsx",
+    "typescript"
+  ]
+}

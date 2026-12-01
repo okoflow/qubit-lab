@@ -1,0 +1,11 @@
+id: ui-no-environment-branch
+
+valid:
+  - const pages = import.meta.glob("./pages/**/*.tsx");
+  - const isEnabled = props.enabled;
+  - const APPLICATION_NAME = config.applicationName;
+  - 'const SubmitButton = ({ isPending }: SubmitButtonProps) => <Button disabled={isPending} type="submit" />;'
+
+invalid:
+  - const appName = import.meta.env.VITE_APP_NAME || "Qubit Lab";
+  - const SubmitButton = () => <Button disabled={import.meta.env.DEV} type="submit" />;

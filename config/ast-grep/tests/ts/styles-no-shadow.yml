@@ -1,0 +1,34 @@
+id: styles-no-shadow
+
+valid:
+  - <div className="shadow-none" />
+  - <div className={cn("rounded-ui-card border border-ui-border", className)} />
+  - <div className="transition-[color,box-shadow]" />
+  - <SubmitButton className="w-full rounded-ui-control">{label}</SubmitButton>
+  - const label = "shadow-sm";
+  - <div className="drop-shadow-none shadow-none" />
+  - const text = `shadow-sm`;
+  - <div title="shadow-sm" />
+  - <button className="rounded-ui-control focus-visible:outline-2 focus-visible:outline-ui-focus" />
+  - <input className="focus-visible:outline-0" />
+  - <div className="outline-hidden" />
+  - <a className="outline-hidden after:absolute" />
+  - const label = "outline-none";
+
+invalid:
+  - <div className="rounded-ui-card shadow-sm" />
+  - <div className={cn("bg-ui-surface", "shadow-elevation-overlay")} />
+  - <div className="inset-shadow-elevation-frame" />
+  - const card = cva("border shadow-md");
+  - <SubmitButton className="w-full shadow-sm">{label}</SubmitButton>
+  - <div className="drop-shadow-sm" />
+  - <div className="shadow" />
+  - <div className={`shadow-sm`} />
+  - const cardStyles = `shadow-sm`;
+  - 'const cardVariants = cva("card", { variants: { featured: { true: "shadow-sm" } } });'
+  - <button className="outline-none focus-visible:outline-2" />
+  - <button className="outline-hidden focus-visible:outline-2 focus-visible:outline-ui-focus" />
+  - <div className="outline-hidden has-[a:focus-visible]:outline-2" />
+  - <input className="focus-visible:ring-2 focus-visible:ring-ui-focus" />
+  - const control = cva("rounded-ui-control ring-1");
+  - <button className="focus:outline-none" />

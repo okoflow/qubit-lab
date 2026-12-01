@@ -1,0 +1,46 @@
+id: php-no-single-use-new
+
+valid:
+  - |
+    <?php
+
+    return new MailMessage()->subject($subject);
+  - |
+    <?php
+
+    $message = new MailMessage;
+    $message->subject($subject);
+
+    return $message->view('mail.action');
+  - |
+    <?php
+
+    $client = new Client;
+
+    return $other->with($client);
+  - |
+    <?php
+
+    $client = new Client;
+
+    return $client;
+
+invalid:
+  - |
+    <?php
+
+    $message = new MailMessage;
+
+    return $message->subject($subject)->view('mail.action');
+  - |
+    <?php
+
+    $factory = new PsrHttpFactory();
+
+    return $factory->createRequest($request);
+  - |
+    <?php
+
+    $range = new DateRange($from, $to);
+
+    return $range->days;

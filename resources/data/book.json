@@ -1,0 +1,14 @@
+{
+  "locales": [
+    "ru",
+    "en",
+    "ko",
+    "he"
+  ],
+  "chapters": [
+    "why",
+    "qubit",
+    "measure",
+    "gates"
+  ]
+}

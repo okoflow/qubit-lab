@@ -1,0 +1,14 @@
+ruleDirs:
+  - config/ast-grep/rules
+
+testConfigs:
+  - testDir: config/ast-grep/tests/css
+  - testDir: config/ast-grep/tests/php
+  - testDir: config/ast-grep/tests/ts
+
+utilDirs:
+  - config/ast-grep/utils
+
+languageGlobs:
+  tsx:
+    - '*.ts'

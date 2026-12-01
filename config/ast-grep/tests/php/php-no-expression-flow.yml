@@ -1,0 +1,133 @@
+id: php-no-expression-flow
+
+valid:
+  - |
+    <?php
+
+    $title = $payload['title'] ?? null;
+  - |
+    <?php
+
+    $limit = $options['limit'] ?? self::DEFAULT_LIMIT;
+  - |
+    <?php
+
+    if ($order === null) {
+        throw new OrderMissing();
+    }
+  - |
+    <?php
+
+    $label = $this->labels->get($key) ?? 'unknown';
+  - |
+    <?php
+
+    if ($user->isActive() && $user->hasCredits()) {
+        $this->run($user);
+    }
+  - |
+    <?php
+
+    $allowed = $user->isActive() && $user->hasCredits();
+  - |
+    <?php $allowed = (($ready && (($this->canSend()))));
+  - |
+    <?php if (($ready && (($this->canSend())))) { $this->send(); }
+  - |
+    <?php
+
+    if ($record instanceof ProcessedWebhook) {
+        $record->fill(['processed_at' => now()])->save();
+    }
+  - |
+    <?php
+
+    $name = $record?->name;
+  - |
+    <?php
+
+    $order->update(['conversation_id' => $conversation?->id]);
+  - |
+    <?php
+
+    $payload = $record?->toArray();
+  - |
+    <?php
+
+    $label = $order->isPaid() ? 'paid' : 'pending';
+  - |
+    <?php
+
+    $label = match ($order->state) {
+        State::Paid => 'paid',
+        State::Pending => 'pending',
+        default => 'unknown',
+    };
+  - |
+    <?php
+
+    $title = $entry->title ?: $entry->slug;
+
+invalid:
+  - |
+    <?php
+
+    $order = $this->orders->find($id) ?? throw new OrderMissing();
+  - |
+    <?php
+
+    $entry = $this->entries->find($id) ?? abort(404);
+  - |
+    <?php
+
+    $target = $this->targets->get($slug) ?? new FavoriteTarget($slug, '');
+  - |
+    <?php
+
+    $page = $this->pages->find($slug) ?? redirect('/');
+  - |
+    <?php $value = $known ?? ((new Value()));
+  - |
+    <?php $value = $known ?? (((throw new Missing())));
+  - |
+    <?php $user = User::query()->first() ?? new User();
+  - |
+    <?php
+
+    $user->isActive() && $this->run($user);
+  - |
+    <?php
+
+    $order === null || throw new OrderMissing();
+  - |
+    <?php
+
+    $this->enabled and $this->dispatch($event);
+  - |
+    <?php $ready && ($this->send());
+  - |
+    <?php (($ready && (($this->send()))));
+  - |
+    <?php $failed || ((throw new Failure()));
+  - |
+    <?php
+
+    $record?->fill(['processed_at' => now()])->save();
+  - |
+    <?php
+
+    $record?->delete();
+  - |
+    <?php
+
+    $user?->profile()->update(['locale' => $locale]);
+  - |
+    <?php
+
+    $subscription?->owner->touch();
+  - |
+    <?php
+
+    $order = $found ? $found : throw new OrderMissing();
+  - |
+    <?php $value = $found ? $found : ((throw new Missing()));

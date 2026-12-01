@@ -1,0 +1,28 @@
+id: ts-no-default-alias
+
+valid:
+  - export { SubscriptionPage as default } from "./ui/subscription-page";
+  - |
+    const Page = (props: PageProps) => {
+      return <FaqPage {...props} />;
+    };
+
+    export default Page;
+  - |
+    const config = defineConfig({});
+
+    export default config;
+
+invalid:
+  - |
+    import { TrialPage } from "./ui/trial-page";
+
+    const Page = TrialPage;
+
+    export default Page;
+  - |
+    import { FaqPage } from "./ui/faq-page";
+
+    const FaqShow = FaqPage;
+
+    export default FaqShow;

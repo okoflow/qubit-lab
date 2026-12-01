@@ -1,0 +1,29 @@
+rule:
+  kind: method_declaration
+  all:
+    - has:
+        regex: ^casts$
+        field: name
+    - has:
+        all:
+          - has:
+              kind: return_statement
+              has:
+                kind: array_creation_expression
+                not:
+                  has:
+                    kind: array_element_initializer
+          - not:
+              has:
+                nthChild: 2
+        field: body
+
+id: php-no-empty-casts
+language: php
+
+message: An empty casts() casts nothing; remove the method.
+note: 'laravel-backend: php-no-empty-casts'
+severity: error
+
+files:
+  - 'app/**/*.php'

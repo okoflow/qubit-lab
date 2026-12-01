@@ -1,0 +1,31 @@
+rule:
+  any:
+    - pattern: Arr::first($$$ARGS) ?? $DEFAULT
+    - pattern: $VALUE !== null && $VALUE !== ''
+    - pattern: $VALUE !== '' && $VALUE !== null
+    - pattern: $VALUE === null || $VALUE === ''
+    - pattern: $VALUE === '' || $VALUE === null
+    - pattern: $VALUE !== null && $VALUE !== ""
+    - pattern: $VALUE === null || $VALUE === ""
+    - all:
+        - any:
+            - pattern: $VALUE ?? ''
+            - pattern: $VALUE ?? ""
+            - pattern: $VALUE ?? 0
+        - inside:
+            kind: argument
+            inside:
+              kind: arguments
+              inside:
+                pattern: sprintf($$$)
+
+id: php-framework-default
+language: php
+
+message: Let a function supply the default; use the third argument of Arr::first instead of ??, filled() or blank() instead of comparing with both null and '', sprintf without ?? '' and ?? 0 in its arguments.
+note: 'laravel-backend: php-framework-default'
+severity: error
+
+files:
+  - config/**/*.php
+  - '{app,bootstrap,config,routes,tests}/**/*.php'

@@ -1,0 +1,16 @@
+rule:
+  pattern: $VALUE ?? null
+  inside:
+    kind: jsx_expression
+    inside:
+      kind: jsx_attribute
+
+id: react-no-null-fallback-prop
+language: Tsx
+
+message: Pass the prop to the child as is, without ?? null in the parent; the child's prop type accepts undefined.
+note: 'frontend-fsd: react-no-null-fallback-prop'
+severity: error
+
+files:
+  - resources/js/**/*.tsx

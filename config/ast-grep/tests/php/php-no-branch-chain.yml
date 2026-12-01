@@ -1,0 +1,63 @@
+id: php-no-branch-chain
+
+valid:
+  - |
+    <?php
+
+    $limit = $options['limit'] ?? self::DEFAULT_LIMIT;
+  - |
+    <?php
+
+    $title = $payload['title'] ?? null;
+  - |
+    <?php
+
+    $name = implode(' ', array_filter([$profile->first, $profile->last]));
+  - |
+    <?php
+
+    $label = $order->isPaid() ? 'paid' : 'pending';
+  - |
+    <?php
+
+    $label = match ($order->state) {
+        State::Paid => 'paid',
+        State::Pending => 'pending',
+        default => 'unknown',
+    };
+  - |
+    <?php
+
+    $title = $entry->title ?: $entry->slug;
+
+invalid:
+  - |
+    <?php
+
+    $name = $profile->name ?? $profile->email ?? 'guest';
+  - |
+    <?php
+
+    $locale = $payload['locale'] ?? $user->locale ?? self::DEFAULT_LOCALE;
+  - |
+    <?php
+
+    $value = ($first ?? $second) ?? $third;
+  - |
+    <?php $value = (($first ?? $second)) ?? $third;
+  - |
+    <?php $value = $first ?? (($second ?? $third));
+  - |
+    <?php
+
+    $label = $order->isPaid() ? ($order->isRefunded() ? 'refunded' : 'paid') : 'pending';
+  - |
+    <?php
+
+    $label = $order->isPaid() ? 'paid' : ($order->isVoid() ? 'void' : 'pending');
+  - |
+    <?php
+
+    $label = $a ? $b ? 'x' : 'y' : 'z';
+  - |
+    <?php $value = $a ? (($b ? 1 : 2)) : 3;

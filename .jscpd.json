@@ -1,0 +1,20 @@
+{
+  "minLines": 10,
+  "minTokens": 70,
+  "threshold": 1.7,
+  "path": [
+    "app",
+    "routes"
+  ],
+  "ignore": [
+    "bootstrap/**",
+    "config/**",
+    "public/**",
+    "resources/views/**",
+    "routes/**",
+    "tests/**"
+  ],
+  "format": [
+    "php"
+  ]
+}
