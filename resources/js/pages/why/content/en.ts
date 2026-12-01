@@ -35,7 +35,8 @@ export const en: WhyContent = {
       year: "a year",
       universe: "the age of the Universe",
     },
-    caption: "The scale is compressed: each tick along it is ten times longer. One extra switch doubles the time.",
+    caption:
+      "The scale is squeezed, or the age of the Universe would not fit next to a second. Each new switch doubles the time, and on a scale like this the bar grows by the same small step every time.",
     note: "<b>What about a supercomputer?</b> It is millions of times faster. A million is twenty doublings, so that buys a lock just twenty switches longer.",
     after:
       "Notice that a faster machine barely helps. A computer twice as powerful can handle a lock one switch longer. Every problem where the work doubles with each new element is like this: hardware grows in steps, the problem in leaps.",
@@ -44,7 +45,7 @@ export const en: WhyContent = {
     title: "Where this really shows up",
     paragraphs: [
       "The switches aren't a made-up example. Nature itself behaves this way. The electrons in a molecule affect one another, and to predict exactly how the molecule behaves you have to account for all their joint states. With each new electron the number of states doubles: the same staircase.",
-      "A caffeine molecule has about a hundred electrons. No existing computer can calculate it exactly, without simplifications. And we would like to calculate far harder things: how bacteria fix nitrogen from the air at room temperature and normal pressure, while factories need hundreds of degrees, hundreds of atmospheres and a noticeable share of all humanity's energy to do the same; which material would make a better battery; how a drug latches onto a protein. Today much of this is worked out by trial and by approximate calculations.",
+      "A caffeine molecule has about a hundred electrons. No existing computer can calculate it exactly, without simplifications. And we would like to calculate far harder things: how bacteria fix nitrogen from the air at room temperature and normal pressure, while factories need hundreds of degrees, hundreds of atmospheres and a noticeable share of all humanity's energy to do the same; what material to make a battery from so that it holds its charge longer; how a drug latches onto a protein. Today the answers to such questions are sought by experiment and by approximate calculations.",
     ],
   },
   machine: {

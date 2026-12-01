@@ -18,7 +18,7 @@ Read on demand:
 
 - The page is light; everything alive sits in a dark window: the scroll-driven scene, a figure `.figure`, a task `.task`, the cover. There is no dark mode and no theme switch.
   Good: a new figure inside `<figure className="figure">`. Bad: a dark background on a paragraph; `@media (prefers-color-scheme: dark)`. Checked by: review.
-- Three colours carry meaning: the state and outcome 0 (`state`), outcome 1 (`one`), the reader's action (`action`). Everything else is neutral: `--ink`, `--soft`, `--rule`. A word in the text has the colour of its object in the drawing, so the text works as the legend.
+- Three colours carry meaning: the state and outcome 0 (`state`), outcome 1 (`one`), the reader's action (`action`). Everything else is neutral: `--ink`, `--soft`, `--rule`. A word in the text has the colour of its object in the drawing, so the text works as the legend. The one exception is task feedback: a correct answer and a solved task are green, `--scene-right`.
   Good: `<state>|0⟩</state>` in a chapter string and `SCENE.state` for the arrow on the sphere. Bad: a fourth accent colour; `|0⟩` cyan in the text and white in the scene. Checked by: review.
 - Colour comes from a token: `--w-*` on the light page, `--scene-*` in a dark window, `SCENE` from `shared/config/scene.ts` in scene code. No colour literal in a component or a shader call site; a new value is added to `scene.ts` and, if CSS needs it, mirrored in `book.css`.
   Good: `new Color(SCENE.one)`; `color: var(--scene-soft)`. Bad: `new Color("#ff5fa8")` in `sparks.tsx`; `style={{ color: "#6fe3ff" }}`. Checked by: review.

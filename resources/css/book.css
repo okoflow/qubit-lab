@@ -11,6 +11,7 @@
   --scene-state: #6fe3ff;
   --scene-one: #ff5fa8;
   --scene-action: #ffc857;
+  --scene-right: #63ea89;
   --scene-text: oklch(0.95 0.012 250);
   --scene-soft: oklch(0.74 0.025 250);
   --scene-rule: oklch(1 0 0 / 0.14);
@@ -484,7 +485,7 @@
   transition: border-color 0.4s ease;
 }
 .task.done {
-  border-color: var(--scene-action);
+  border-color: var(--scene-right);
 }
 .task-head {
   display: flex;
@@ -515,7 +516,7 @@
   letter-spacing: 0.08em;
 }
 .task.done .task-state {
-  color: var(--scene-action);
+  color: var(--scene-right);
 }
 .prose .task-text {
   max-inline-size: 38em;
@@ -607,7 +608,7 @@
   color: var(--scene-soft);
 }
 .task.done .task-verdict {
-  color: var(--scene-action);
+  color: var(--scene-right);
 }
 .task-choices {
   display: flex;
@@ -628,8 +629,8 @@
     background 0.25s ease;
 }
 .task-choice.right {
-  background: color-mix(in oklch, var(--scene-action) 16%, transparent);
-  border-color: var(--scene-action);
+  background: color-mix(in oklch, var(--scene-right) 16%, transparent);
+  border-color: var(--scene-right);
 }
 .task-choice.wrong {
   border-color: var(--scene-one);

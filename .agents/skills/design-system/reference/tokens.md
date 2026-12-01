@@ -22,6 +22,7 @@ Page colours are OKLCH. `Rich` gives a meaning word the class `.w-state`, `.w-on
 | --- | --- |
 | `--scene-base` | background of the cover, a figure, a task, a scene |
 | `--scene-state`, `--scene-one`, `--scene-action` | the same three meanings inside a window; inside `.scrolly` the `.w-*` classes use them |
+| `--scene-right` | a correct answer and a solved task: `.task-choice.right`, the border, state and verdict of `.task.done`. CSS only, no pair in `SCENE`; not a meaning colour, never used in text or scenes |
 | `--scene-text`, `--scene-soft` | primary and secondary text in a window |
 | `--scene-rule` | rules in a window |
 
