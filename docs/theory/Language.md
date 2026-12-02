@@ -11,10 +11,10 @@ The text must be **simple, friendly, clear and interesting**. This outranks ever
 
 | Requirement | How to check a paragraph |
 | --- | --- |
-| Simple | One new idea per paragraph. No more than one new word per sentence. No “obviously”, “it is easy to show”, “as is well known” (Russian «очевидно», «нетрудно показать», «как известно»). |
+| Simple | One new idea per paragraph, varied sentence rhythm (short punchy lines mixed with flowing sentences joined by *because*, *so*, *yet*, rather than uniform staccato glued with colons and dashes). No more than one new word per sentence. No “obviously”, “it is easy to show”, “as is well known” (Russian «очевидно», «нетрудно показать», «как известно»). |
 | Friendly | The author stands beside the reader, not above them: “let's look”, “try it”. A reader's mistake is an expected step, not a slip: “almost everyone thinks this at first”. |
-| Clear | The paragraph can be retold in one sentence. Every word is either ordinary or already explained above. Every claim has something to touch in the picture. |
-| Interesting | A section opens with a question or a surprising result. The reader places a bet before the experiment. There is at least one “now that's strange”. |
+| Clear | The paragraph can be retold in one sentence. Every word is either ordinary or already explained above. Every claim has something to touch in the picture; captions describe the phenomenon, not the simulator UI. |
+| Interesting | A section opens with a question or a surprising result. The reader places a bet before the experiment. At least one moment makes the reader think “now that's strange” from the numbers or the scene itself, without announcing “notice something strange” in the text. |
 
 ## Whose language we borrow
 

@@ -3,118 +3,122 @@ import type { QubitContent } from "./ru";
 // Chapter 1 "Bit and qubit". Markup in strings: <state>, <one>, <action> are semantic colors, <b> is emphasis,
 // {name} is a slot for a number or a live insert.
 export const en: QubitContent = {
-  lead: "How much do you have to say to describe a coin on a table? One word: heads or tails. That is one bit, the smallest piece of knowledge about the world there can be.",
+  lead: "How much does it take to describe a coin on a table? One word, heads or tails. That single two-way choice is a bit, the smallest piece of information there is.",
   intro: [
-    "All familiar technology is built from such coins. Your phone holds hundreds of billions of them, and at any moment each one lies either this way or that. A <state>qubit</state> works differently. The usual explanation is \"it's both zero and one at once\", but that explains nothing: it doesn't tell you what you can and can't do with a qubit.",
-    "The difference is simpler and stranger. A bit has two positions. Let's see how many a qubit has and where they come from.",
+    'Every computer you have ever used is built out of switches like that. Your phone packs hundreds of billions of them, each sitting in one of two states at any instant. A <state>qubit</state> works differently. Popular articles usually say "it is zero and one at the same time", which sounds mysterious and explains nothing, because you can\'t tell from that slogan what a qubit actually lets you do.',
+    "Drop the slogan and look at the geometry instead. A classical bit has only two positions, so let's see how many a qubit has.",
   ],
   scene: {
     lines: [
-      "Here is a bit. <state>Zero at the top</state>, <one>one at the bottom</one>, and the switch jumps between them. Two positions, no third.",
-      "Let's stretch these two points apart. Zero and one stay where they were, and between them a surface appears: a whole sphere of new positions.",
-      "A <state>qubit</state> is an arrow from the center of this sphere. It can point at zero, at one, or at any point in between.",
-      'But there is only one thing you can ask a qubit: "zero or one?" The closer the arrow is to a pole, the more often it answers with that pole\'s value.',
-      "<action>Now the arrow is yours.</action> Grab it and set it so that zero comes up three times out of four.",
+      "Start with an ordinary bit, <state>zero at the top</state> and <one>one at the bottom</one>. The switch snaps straight from one to the other with nowhere to stop in between.",
+      "Now pull those two points apart so a surface opens up between them. Zero and one stay at the poles while a whole sphere of new positions appears.",
+      "A <state>qubit</state> is an arrow growing from the center of that sphere. It can point straight up at zero, straight down at one, or anywhere on the surface between them.",
+      'Yet there is still only one question you can ask it: "zero or one?" Tilt the arrow closer to the north pole and zero comes up more often; tilt it toward the south pole and one takes over.',
+      "<action>Your turn.</action> Drag the arrow until zero comes up about three times out of four.",
     ],
-    solved: "Got it: that's 60° from the top",
+    solved: "Nice, right around 60° from the top",
   },
   names: {
-    title: "How it is written",
+    title: "Writing states down",
     poles:
-      "The two main positions of the arrow have names. When the arrow points straight up, the state is written <f><state>|0⟩</state></f> and read “ket zero”. Straight down is <f><one>|1⟩</one></f>, “ket one”. The bar and the angle form one bracket, and that bracket is called a ket; the name of the state goes inside. Read the whole sign as a single letter.",
-    note: "<b>This is not the number zero.</b> <f>|0⟩</f> does not mean “empty” or “nothing”. It is the name of a position of the arrow, just as real as <f>|1⟩</f>.",
+      'Physicists give the arrow\'s two poles short labels. Pointing straight up is written <f><state>|0⟩</state></f> and read aloud as "ket zero"; pointing straight down is <f><one>|1⟩</one></f>, "ket one". The vertical bar and angle bracket form a single wrapper called a ket, with the state\'s label tucked inside, so you read the whole symbol at once like a letter.',
+    note: '<b>Zero here is a label, not a quantity.</b> <f>|0⟩</f> doesn\'t mean "empty" or "nothing" any more than north means "no direction". It is a full-fledged state of the arrow, on equal footing with <f>|1⟩</f>.',
     equator:
-      "Two more names will be needed very soon. When the arrow lies on the equator, zero and one come up equally often. Two opposite points of the equator are called <f>|+⟩</f> and <f>|−⟩</f>: “ket plus” and “ket minus”. For now plus and minus are just names, like east and west. Where they come from will become clear in the next chapters.",
+      'We will also need names for two opposite spots on the equator, where zero and one come up equally often. They are written <f>|+⟩</f> and <f>|−⟩</f>, read "ket plus" and "ket minus". Think of plus and minus as compass labels like east and west for now; we will see how those signs earn their names in the chapters ahead.',
   },
   angle: {
-    title: "Angle and chances",
-    text: "If you hit three out of four, the arrow stood at 60° from the top. Here is the same sphere in cross-section. The arrow is tilted by {tilt}: zero comes up in <state>{zero}%</state> of measurements, one in <one>{one}%</one>. Change the tilt with the slider in the figure.",
-    tiltLabel: "Tilt of the arrow from the top",
-    caption: "The sphere in cross-section. The number in the text moves the arrow, the simulator computes the chances.",
-    note: "<b>Notice something odd.</b> At 90° the chances are equal, 50/50. But halfway there, at 45°, you get not 75/25 but 85/15. The chances don't change evenly.",
+    title: "Tilt and odds",
+    text: "Most people first try to get 75% zeros by parking the arrow halfway to the equator at 45°, and miss. At 45° zero actually comes up 85% of the time, while three out of four sits lower down at 60°. Drag {tilt} in this sentence or slide the control under the cross-section; right now zero comes up in <state>{zero}%</state> of runs and one in <one>{one}%</one>.",
+    tiltLabel: "Tilt from the north pole",
+    caption:
+      "Cross-section of the sphere. How high the arrow's tip sits between the two poles sets the share of zeros.",
+    note: "<b>Why 45° gives 85%, not 75%.</b> On the equator at 90°, the odds split 50/50. Halfway up to the pole, though, zero already leads 85 to 15 because the probabilities follow the height of the tip rather than the angle itself.",
     after:
-      "This is the first thing that clashes with intuition: a qubit doesn't behave like a coin with an off-center weight. Behind the unevenness is the rule that turns a direction into chances, and the interference from the cover will later grow out of that same rule.",
+      "That uneven curve tells you right away that a qubit isn't a weighted coin in disguise. The same rule that bends those odds will later let quantum paths reinforce and cancel each other like the waves on the cover.",
     symbol:
-      "The tilt of the arrow from the top is written with the Greek letter <f>θ</f>, “theta”. At <f>θ = 0°</f> the arrow is at <f>|0⟩</f>, at <f>θ = 180°</f> it is at <f>|1⟩</f>, and at <f>θ = 90°</f> it lies on the equator.",
+      'We write the tilt from the north pole with the Greek letter <f>θ</f> ("theta"). At <f>θ = 0°</f> the arrow stands at <f>|0⟩</f>, at <f>θ = 90°</f> it lies flat on the equator, and at <f>θ = 180°</f> it points straight down to <f>|1⟩</f>.',
     promise:
-      "We will find the exact rule that turns tilt into chances in the next chapter. For now the picture is enough.",
+      "We will derive the exact formula behind that curve in the next chapter. For now, reading the odds off the drawing is plenty.",
   },
   turn: {
     title: "Two knobs",
     intro:
-      "So far we have tilted the arrow in one direction only. But on a sphere it has two independent motions. You can change its tilt from the top, or, leaving the tilt alone, turn it around the vertical axis like a compass needle.",
-    text: "The tilt is now {tilt}, the turn is {turn}. Move the turn slider and watch the chances.",
+      "Tilting from top to bottom is only one way to move an arrow on a sphere. You can also hold its tilt steady and spin it horizontally around the vertical axis, like a compass needle.",
+    text: "Right now the tilt is {tilt} and the horizontal turn is {turn}. Sweep the turn slider around a full circle and watch the probability bars.",
     symbol:
-      "The turn is written <f>φ</f>, “phi”. It is counted from the point <f>|+⟩</f>: at <f>φ = 0°</f> an arrow on the equator points to <f>|+⟩</f>, at <f>φ = 180°</f> to <f>|−⟩</f>.",
-    turnLabel: "Turn of the arrow around the vertical axis",
+      'This horizontal angle is written <f>φ</f> ("phi"), measured around the equator starting from <f>|+⟩</f>. An equator arrow sits at <f>|+⟩</f> when <f>φ = 0°</f> and points across to <f>|−⟩</f> when <f>φ = 180°</f>.',
+    turnLabel: "Turn around the vertical axis",
     side: "side view",
     top: "top view",
     caption:
-      "The turn moves the arrow around a circle at one height. The height of the tip doesn't change, and neither do the chances.",
-    note: '<b>Remember the turn.</b> Right now it looks redundant, but it is exactly what interference runs on. It comes back in chapter 4 under the name "phase".',
+      "Spinning the arrow traces a flat circle at constant height, so the tip never moves closer to either pole and the odds stay put.",
+    note: "<b>Why keep a hidden angle?</b> On a single measurement, spinning the arrow changes nothing at all. Yet interference runs entirely on this angle, and it returns in chapter 4 under its real name, phase.",
     after: [
-      "The chances don't budge. The question \"zero or one?\" senses only the height of the arrow's tip and is completely blind to the turn.",
-      "The bookkeeping comes out strange. One word is enough to describe a bit. Describing a qubit takes two numbers, tilt and turn, and each can be set to any precision. Yet when measured the qubit hands back the same single bit, and one of the two numbers plays no part in the answer at all.",
-      "Where the rest goes, and what it is for then, is the question this whole book rests on.",
+      "The bars don't move a millimeter. Asking \"zero or one?\" only checks how high the arrow's tip sits between the poles, completely ignoring which way it faces around the circle.",
+      "Pause on that mismatch for a second. Describing a classical bit takes a single choice between two words. Describing a qubit takes two continuous angles, tilt and turn, each adjustable to any precision you like, yet measuring it hands back just one bit and throws the second angle away.",
+      "If measurement ignores that second angle, why carry it around at all, and how do quantum algorithms ever put it to work? Following where that hidden information goes is the thread running through the rest of this book.",
     ],
   },
   address: {
-    title: "The arrow's address",
-    text: "Two angles are the full address of the arrow, like latitude and longitude for a point on a globe. Here are the addresses of the four points that have names.",
-    name: "Name",
+    title: "The arrow's coordinates",
+    text: "Together, tilt and turn pin down any point on the sphere, just as latitude and longitude pin down any spot on Earth. Here are the coordinates for the four states we have named so far.",
+    name: "State",
     tilt: "Tilt θ",
     turn: "Turn φ",
     any: "any",
-    after: "At the poles the turn is undefined, like longitude at the North Pole.",
+    after:
+      "At the north and south poles the horizontal turn makes no difference, for the same reason every meridian meets at the North Pole.",
   },
   summary: [
-    "A bit has two positions. A <state>qubit</state> has a whole sphere of them: it is an arrow with a tilt and a turn.",
-    "Measurement answers with one bit. The chance of getting zero depends only on the tilt.",
-    "The turn doesn't affect the chances. That doesn't mean it affects nothing.",
+    "A classical bit has two states, while a <state>qubit</state> has a whole sphere of them, set by a tilt and a horizontal turn.",
+    "Measuring a qubit yields a single random bit whose odds depend only on the tilt from the poles.",
+    "Spinning the arrow around the vertical axis leaves measurement odds unchanged, though quantum gates and interference will soon put that hidden angle to work.",
   ],
   tasks: {
     target: {
-      title: "Nine out of ten",
-      text: "Set the arrow so that out of a thousand measurements zero comes up about 900 times. A hint from the text: the chances change unevenly, so 90% is not 18°.",
+      title: "Nine times out of ten",
+      text: "Aim the arrow so that 1,000 measurements produce roughly 900 zeros. Remember how steeply the curve rises near the top: 90% won't be at 18°.",
       slider: "Tilt",
-      button: "Measure 1,000 times",
-      idle: "The chances are hidden. Set the arrow and measure.",
-      hit: "Zero came up {zeros} times out of {shots}. You got it: that's about 37° from the top.",
-      high: "Zero came up {zeros} times out of {shots}. Too often. Tilt the arrow further.",
-      low: "Zero came up {zeros} times out of {shots}. Too rarely. Raise the arrow toward the top.",
+      button: "Run 1,000 measurements",
+      idle: "The probability bars are hidden here. Pick an angle and run a batch.",
+      hit: "Zero came up {zeros} times out of {shots}. Spot on: 90% sits right around 37° from the top.",
+      high: "Zero came up {zeros} times out of {shots}, which is too high. Tilt the arrow further down from the pole.",
+      low: "Zero came up {zeros} times out of {shots}, which is too low. Nudge the arrow closer to the north pole.",
     },
     guess: {
       title: "The hidden arrow",
-      text: "There is a qubit in the box, and you can't see its arrow. Measure as much as you like, then set your own arrow the way the hidden one stands. An error of up to {close}° counts.",
+      text: "Inside this box sits a qubit tilted at an unknown angle. Run as many batches of measurements as you want, then match the hidden tilt with your own arrow within {close}°.",
       measure: "Measure {batch} more times",
-      slider: "My guess",
-      check: "Check",
-      idle: "The arrow is hidden. The only way to learn anything about it is to measure.",
-      tally: "Measurements: {shots}. Zero came up {zeros} times, which is {percent}%.",
-      miss: "Not it. Measure some more: the more runs, the more accurate the share of zeros.",
-      hit: "Yes. The real arrow stands at {hidden}°. It is shown as a dashed line.",
+      slider: "Your estimate",
+      check: "Check angle",
+      idle: "You can't peek inside the box, so run a batch of measurements to start gathering clues.",
+      tally: "{shots} runs so far: {zeros} zeros ({percent}%).",
+      miss: "Off the mark. Run a few more batches so the percentage of zeros settles down.",
+      hit: "Nailed it. The hidden arrow sits at {hidden}°, now shown as a dashed line.",
     },
     turn: {
       title: "East and west",
-      text: "The arrow lay on the equator, pointing east. It was turned around to point west. What happened to the chances on measurement?",
+      text: "An arrow lies flat on the equator pointing east, then gets spun 180° around the vertical axis to point west. What happens to its measurement odds?",
       // the order of choices is fixed: the second one is correct
       choices: [
         {
-          text: "They swapped",
-          reply: "That would be so if the arrow had been flipped from north to south. Here its height stayed the same.",
-        },
-        {
-          text: "They didn't change: 50/50",
+          text: "Zero and one trade places",
           reply:
-            "Right: both arrows lie on the equator, at the same height. But the arrows are different, and a quantum computer can tell them apart. How exactly is in the chapter on phase.",
+            "Swapping the odds takes a flip from north to south. Spinning from east to west keeps the arrow at the exact same height.",
         },
         {
-          text: "Now it always comes up one",
-          reply: "Always one is an arrow at the south pole. West lies on the equator, just like east.",
+          text: "Nothing changes, still 50/50",
+          reply:
+            "Right. Both states sit on the equator at 90° tilt, so single measurements can't tell them apart, even though a quantum computer can. We'll see how in chapter 4.",
+        },
+        {
+          text: "One comes up every time",
+          reply:
+            "Getting one every time only happens at the south pole (180° tilt). West is still right on the equator.",
         },
       ],
     },
   },
   bridge:
-    "What's left is to understand what happens to the arrow at the very moment of the question, and why in the hidden-arrow problem you couldn't just look inside the box. That is the next chapter, <action>\"Measurement\"</action>.",
+    "What actually happens to the arrow at the instant you measure it, and why couldn't we just peek inside the box without disturbing it? We'll open that up in chapter 2, <action>\"Measurement\"</action>.",
 };

@@ -3,130 +3,132 @@ import type { GatesContent } from "./ru";
 // Chapter 3 "Gates are rotations". Markup in strings: <state>, <one>, <action> are semantic colors,
 // <b> is emphasis, {name} is a slot for a number or a live insert.
 export const en: GatesContent = {
-  lead: "So far the arrow was set by hand: you grabbed it and turned it where you wanted. A real qubit has no hand. There are a few well-tuned moves, and every program is put together from them, like a melody from notes.",
+  lead: "Up to now, you've been grabbing the arrow and dragging it wherever you wanted. Inside a real quantum chip, there's nothing to grab. Instead, you get a small set of calibrated rotations, and every quantum program is built out of them like a melody out of notes.",
   intro:
-    "Such a move is called a <action>gate</action>. A gate knows nothing about where the arrow is right now: it rotates the whole sphere around its own axis by its own angle. Let's look at the three main ones.",
+    "Each built-in move is called a <action>gate</action>. A gate has no idea where the arrow currently points; it simply rotates the entire sphere around a fixed axis by a fixed angle. Let's watch the three workhorses in action.",
   scene: {
     lines: [
-      "The arrow points at zero. Every quantum program starts here.",
-      "The <action>X</action> gate is a half-turn around a horizontal axis. Zero became one: this is the quantum relative of the ordinary NOT.",
-      "X once more, and the arrow is back. Every gate behaves this way: a rotation can always be undone.",
-      "The <action>H</action> gate, the Hadamard gate, is a half-turn around a slanted axis. From zero the arrow lands exactly on the equator: the chances are 50/50.",
-      "Now the strange part. A second H doesn't smear the arrow even more; it returns it to zero. Randomness you can undo: a coin never does that.",
-      "H again, followed by <action>Z</action>, a half-turn around the vertical. The arrow has moved to the other side of the equator. The chances are the same: 50/50.",
-      "And one last H. The arrow arrives not at zero but at one. A turn that measurement didn't notice decided the outcome.",
+      "Every quantum circuit starts with the arrow pointing straight up at zero.",
+      "Applying the <action>X</action> gate spins the sphere half a turn around a horizontal axis, flipping zero into one just like a classical NOT gate.",
+      "Apply X a second time and the arrow flips right back to zero. Every quantum gate is reversible because any rotation can be spun back the way it came.",
+      "Next comes the <action>H</action> (Hadamard) gate, a half-turn around a 45° diagonal axis that swings the arrow from the north pole down onto the equator for 50/50 odds.",
+      "Now apply H a second time. Rather than scrambling the arrow further, the second H brings it cleanly back to zero. Try getting a flipped coin to un-randomize itself like that.",
+      "Let's run H again, then follow it with <action>Z</action>, a half-turn around the vertical axis. The arrow swings across to the opposite side of the equator while its 50/50 odds stay untouched.",
+      "Finish with one more H. Instead of returning to zero, the arrow lands squarely at one. That invisible horizontal turn just steered the final answer.",
     ],
   },
   legend: {
-    title: "Three letters",
-    intro: "The letters on the keys are not arbitrary. Here is what each one means.",
+    title: "Meet X, H, and Z",
+    intro: "Each gate's single-letter name comes straight from geometry or history.",
     // fixed order: X, H, Z
     items: [
       {
-        name: "X — the X gate",
-        does: "A half-turn around the horizontal axis. Swaps zero and one.",
-        why: "The letter is the name of the axis: in physics the axis it rotates around is called the x axis. The gate's other name is the quantum NOT.",
+        name: "X gate",
+        does: "Rotates 180° around the horizontal x-axis, trading zero and one.",
+        why: "Named after the x-axis of the sphere; often called the quantum NOT gate.",
       },
       {
-        name: "H — the Hadamard gate",
-        does: "A half-turn around the tilted axis. Takes the arrow from a pole to the equator and back.",
-        why: "Named after the French mathematician Jacques Hadamard: the table of numbers used to write this gate down bears his name.",
+        name: "H (Hadamard) gate",
+        does: "Rotates 180° around the diagonal axis halfway between x and z, moving states between poles and equator.",
+        why: "Named after French mathematician Jacques Hadamard, who studied matrices built from +1 and −1.",
       },
       {
-        name: "Z — the Z gate",
-        does: "A half-turn around the vertical axis. Leaves the tilt alone and changes only the turn.",
-        why: "Also the name of an axis: the vertical axis that zero and one sit on is called the z axis.",
+        name: "Z gate",
+        does: "Rotates 180° around the vertical z-axis, leaving the tilt alone while flipping the horizontal turn.",
+        why: "Named after the vertical z-axis connecting the zero and one poles.",
       },
     ],
-    rule: "Under each letter is its rule: what the gate does to <f>|0⟩</f> and to <f>|1⟩</f>. A letter in front of a ket means “the gate was applied to this state”.",
+    rule: 'Below each card you can read what the gate does to the two poles <f>|0⟩</f> and <f>|1⟩</f>. Writing a gate letter right in front of a ket means "apply this gate to that state".',
     minus:
-      "In the rule for Z a minus sign appears in front of a ket for the first time. It does not affect the chances: the square of a negative number is positive. What it does change is the subject of the next chapter.",
-    also: "There is also a Y gate, a rotation around the third axis. It works the same way and will be needed later.",
+      "Notice the minus sign that shows up in Z's rule on ket one. Because squaring −1 still gives +1, that minus sign leaves single-measurement probabilities unchanged. Chapter 4 unpacks what that sign actually means.",
+    also: "A fourth cousin, the Y gate, rotates 180° around the remaining horizontal axis; we will bring it in once we need it.",
   },
   notation: {
-    title: "A gate as a table",
+    title: "Writing gates as matrices",
     parts:
-      "The rules speak only about <f>|0⟩</f> and <f>|1⟩</f>. That is enough for any arrow: a gate acts on each part of the notation separately. We take this as a fact — all gates work this way.",
+      "Knowing what a gate does to <f>|0⟩</f> and <f>|1⟩</f> is enough to predict its effect on any tilted arrow, because quantum gates act on each piece of a superposition independently. Linearity like that is a foundational rule of quantum mechanics.",
     column:
-      "To make calculating easier, the state is written more compactly: two amplitudes one above the other. The amplitude of zero on top, of one below. It is the same notation, just without the kets.",
+      "For hand calculations, kets get repetitive, so physicists stack the two amplitudes into a vertical column with zero's amplitude on top and one's on the bottom.",
     matrix:
-      "A gate is then written as a table of two columns. The first column is where the gate sends <f>|0⟩</f>, the second where it sends <f>|1⟩</f>. Such a table is called a matrix.",
-    use: "Using it is simple: multiply the first column by <f>α</f>, the second by <f>β</f>, and add. Let us check with H and a familiar state.",
+      "A gate then becomes a two-by-two grid of numbers called a matrix. Its first column lists where <f>|0⟩</f> goes, and its second column lists where <f>|1⟩</f> goes.",
+    use: "Multiplying a matrix by a state column just weights the first column by <f>α</f>, weights the second by <f>β</f>, and adds them up. Try following H on the tilted state from chapter 2.",
     check:
-      "The squares of the new amplitudes are 0.98 and 0.02. They add up to one again: the gate changed the chances but lost nothing.",
+      "Squaring the new amplitudes gives 0.98 and 0.02, which still add up to 1. The gate shifted the odds dramatically without leaking any probability.",
   },
   bench: {
-    title: "Control panel",
-    text: "Now you try. The buttons add gates to the circuit, the arrow starts at zero, and the simulator works out the state after every gate. Try putting Z first and then H — and the other way round.",
+    title: "Build a one-qubit circuit",
+    text: "Tap the gate buttons below to string rotations together starting from zero. Try running Z followed by H, then clear the wire and try H followed by Z.",
     chain:
-      "The same chain can be written in letters. The gate closest to the ket acts first, so the line is read right to left: <f>HZ|0⟩</f> means “first Z, then H”.",
+      'In algebra, the gate written closest to the ket acts first, so formulas read right to left: <f>HZ|0⟩</f> means "apply Z first, then apply H".',
     circuit:
-      "A chain of gates is drawn as a line: the arrow at zero on the left, then the gates in the order they are applied, and the measurement on the right. This drawing is called a quantum circuit, and you read it left to right, like a line of text.",
-    hint: "Click a gate in the circuit to remove it.",
-    remove: "Remove gate {gate}",
+      "Circuit diagrams fix that backward reading order by laying operations out on a horizontal wire from left to right: the qubit starts in zero on the left, passes through each gate box in turn, and hits the meter icon on the right.",
+    hint: "Click any gate on the wire to remove it.",
+    remove: "Remove {gate} gate",
     side: "side view",
     top: "top view",
-    reset: "Reset",
-    caption: "From the side you see the arrow's tilt, from above its turn. The chances depend only on the tilt.",
+    reset: "Clear wire",
+    caption:
+      "The side dial tracks tilt θ and the top dial tracks horizontal turn φ. Only tilt changes the readout bars.",
     after:
-      "Order matters: H then Z is not the same as Z then H. Gates are rotations, and rotations around different axes can't be swapped. Take a book, rotate it first around one axis, then around another; then repeat in the opposite order. The book ends up lying differently.",
-    note: "<b>Why these three?</b> There are infinitely many gates: you can rotate around any axis by any angle. X, H and Z are the most commonly used, and nearly everything in this book is built from them and a couple of others.",
+      "Notice that H after Z lands in a different spot than Z after H. Three-dimensional rotations don't commute: pick up a book, flip it forward 90° and then spin it clockwise 90°, then try those exact two turns in reverse order and see how differently the cover ends up facing.",
+    note: "<b>Why focus on just three gates?</b> Infinitely many rotations exist on a sphere, around any axis and by any angle. Even so, X, H, and Z (plus a couple of phase and two-qubit gates later on) suffice to express almost every circuit in this book.",
   },
   versus: {
-    title: "Gate versus measurement",
+    title: "Gates vs. measurement",
     paragraphs: [
-      "A gate and a measurement are two different ways to touch a qubit. A gate rotates the arrow and tells you nothing: after it you haven't learned a single bit. But it can be undone. A measurement tells you one bit and erases everything else in return; it cannot be undone.",
-      "Hence the shape of every quantum program: many gates in a row, blind, and a measurement at the very end.",
+      "Gates and measurements are two fundamentally different ways to interact with a qubit. A gate smoothly rotates the sphere without revealing a single bit about where the arrow stood, and you can always undo it. A measurement hands you one classical bit at the price of collapsing the state irreversibly.",
+      "Every quantum algorithm therefore follows the same choreography: a long sequence of blind rotations, and one carefully timed measurement at the end.",
     ],
   },
   why: {
-    title: "Why a rotation",
+    title: "Why every gate has to be a rotation",
     paragraphs: [
-      "Could a gate be anything at all? Try a “reset”: it puts any arrow at <f>|0⟩</f>. Its rule: <f>|0⟩</f> stays <f>|0⟩</f>, and <f>|1⟩</f> also becomes <f>|0⟩</f>.",
-      "Apply it to <f>|+⟩</f>, part by part. Both parts turn into <f>|0⟩</f>, so the amplitude of zero becomes <f>2/√2 ≈ 1.41</f>. Its square is 2: a chance of two hundred percent. That cannot be.",
-      "A real gate must keep the sum of the chances equal to one for every arrow. That is exactly what it means not to stretch or squeeze the sphere but only to rotate it. It also explains why a gate can be undone: a rotation can always be turned back.",
+      'Why can\'t we build a gate that does any transformation we dream up, say a "reset" gate that maps both <f>|0⟩</f> and <f>|1⟩</f> straight to <f>|0⟩</f>?',
+      "Test that reset rule on <f>|+⟩</f> piece by piece. Both halves map to <f>|0⟩</f> and add together, boosting zero's amplitude to <f>2/√2 ≈ 1.41</f>. Square that amplitude and you get a 200% chance of measuring zero, which makes no sense at all.",
+      "To keep total probability locked at 100% for every possible starting arrow, a physical gate can never stretch, squash, or fold the sphere. Rigid rotations (and reflections) are the only moves allowed, which also guarantees that every gate has an inverse.",
     ],
-    identity: "Two H gates in a row return any arrow to where it was. The gate “do nothing” is written <f>I</f>.",
+    identity:
+      "Running H twice in a row brings every state right back home, matching the do-nothing identity gate <f>I</f>.",
   },
   summary: [
-    "A gate is a rotation of the whole sphere around its own axis. The axis of <action>X</action> is horizontal, of <action>Z</action> vertical, of <action>H</action> slanted.",
-    "Any gate can be undone. Two X's, two Z's or two H's in a row put the arrow back in place.",
-    "Z doesn't change the chances, but it changes where the next H will send the arrow.",
-    "A gate is written as a matrix: the first column is where <f>|0⟩</f> goes, the second where <f>|1⟩</f> goes.",
+    "A quantum gate rotates the entire state sphere around a fixed axis: horizontal for <action>X</action>, vertical for <action>Z</action>, diagonal for <action>H</action>.",
+    "Every gate is reversible, and applying X, Z, or H twice in a row cancels itself out.",
+    "Although Z leaves measurement odds unchanged on its own, it flips the horizontal direction that a subsequent H converts into a pole.",
+    "In matrix form, column one records where <f>|0⟩</f> goes and column two records where <f>|1⟩</f> goes.",
   ],
   tasks: {
     noX: {
-      title: "Without X",
-      text: "The X button is broken. Take the arrow from zero to one using the two that are left.",
-      idle: "One has to come up for certain.",
-      done: "Done: H, Z, H together do the same as a single X.",
+      title: "Flip without X",
+      text: "Suppose the X key on your console broke. Move the arrow from zero all the way to one using only H and Z.",
+      idle: "Aim for a 100% chance of measuring one.",
+      done: "Solved! Sandwiching Z between two H gates (H, then Z, then H) builds an exact X flip.",
     },
     noZ: {
-      title: "Without Z",
-      text: "Set the arrow to the west of the equator, where H and Z brought it in the scene. Only this time the Z button doesn't work.",
-      idle: "West is a turn of 180° at a tilt of 90°.",
-      done: "Done. First X takes the arrow to one, and from there H sets it to the west.",
+      title: "Reach west without Z",
+      text: "Park the arrow on the west side of the equator (where H followed by Z took it in the opening scene), this time with the Z key disabled.",
+      idle: "West sits on the equator (90° tilt) at a 180° horizontal turn.",
+      done: "Nice work. Flipping to one with X first and then applying H lands the arrow straight on the west point.",
     },
     hundred: {
-      title: "A hundred presses",
-      text: "The arrow is at zero. The H gate was pressed a hundred times in a row. Where is it now?",
+      title: "A hundred Hadamards",
+      text: "Starting from zero, you apply the H gate 100 times in a row. Where does the arrow end up?",
       // the order of choices is fixed: the second one is correct
       choices: [
         {
           text: "On the equator",
-          reply: "That would be so after an odd number of presses. Every pair of H's brings the arrow back.",
+          reply: "An odd number of H gates leaves it on the equator, while every even pair brings it back to the pole.",
         },
         {
-          text: "At zero",
-          reply: "Right. Two H's cancel each other, and a hundred is fifty such pairs.",
+          text: "Back at zero",
+          reply: "Exactly. Every pair of H gates cancels out, and 100 presses is just 50 pairs.",
         },
         {
-          text: "Somewhere random",
-          reply: "Gates don't smear anything: randomness appears only at measurement.",
+          text: "At a random spot",
+          reply: "Gates are deterministic rotations; randomness enters only when you measure.",
         },
       ],
     },
   },
   bridge:
-    "The Z gate left a puzzle: the chances are the same, yet the outcome after H is different. So an arrow on the equator has a property that measurement can't see but gates can feel. It has a name: <action>phase</action>.",
+    "Look back at what Z accomplished between two H gates: without ever changing the 50/50 odds on the equator, it flipped the final answer from zero to one. Chapter 4 gives that invisible equatorial direction its proper name, <action>phase</action>.",
 };

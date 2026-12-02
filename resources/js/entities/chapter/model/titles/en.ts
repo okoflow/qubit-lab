@@ -4,7 +4,7 @@ import type { Titles } from "./ru";
 export const en: Titles = {
   prologue: "Prologue",
   chapter: "Chapter {number}",
-  lead: "From a single switch to an algorithm that breaks ciphers. Each chapter adds one new idea and builds on the ones before it. Formulas arrive one at a time, always after the figure they describe.",
+  lead: "From a single wall switch to an algorithm that breaks modern encryption. Each chapter introduces one new idea on top of the last, and every formula appears only after you have seen it play out in a live figure.",
   parts: [
     "Prologue",
     "One qubit",
@@ -16,31 +16,31 @@ export const en: Titles = {
   chapters: [
     {
       title: "Why a quantum computer",
-      idea: "A doubling no ordinary machine can keep up with",
+      idea: "Why doubling outruns every classical machine",
     },
     {
       title: "Bit and qubit",
-      idea: "A state is the direction of an arrow",
+      idea: "State as the direction of an arrow",
     },
     {
       title: "Measurement",
-      idea: "One answer, a thousand answers and the price of asking",
+      idea: "One answer, a thousand answers, and the cost of asking",
     },
     {
       title: "Gates are rotations",
-      idea: "X, H, Z and why two H's put everything back",
+      idea: "X, H, Z, and why applying H twice undoes itself",
     },
     {
       title: "Phase",
-      idea: "What measurement cannot see",
+      idea: "The angle a single measurement can't see",
     },
     {
-      title: "Amplitudes as little clocks",
-      idea: "Paths add up and cancel each other",
+      title: "Amplitudes as clock hands",
+      idea: "How quantum paths add up and cancel out",
     },
     {
       title: "The bomb you must not touch",
-      idea: "Measurement without interaction",
+      idea: "Interaction-free measurement",
     },
     {
       title: "Two qubits",
@@ -51,32 +51,32 @@ export const en: Titles = {
       idea: "Bell states and a game against Einstein",
     },
     {
-      title: "Teleportation and the no-copying rule",
-      idea: "A protocol on three qubits",
+      title: "Teleportation and no-cloning",
+      idea: "Moving a quantum state across three qubits",
     },
     {
       title: "The first advantage",
-      idea: "One question instead of two",
+      idea: "Answering in one query instead of two",
     },
     {
       title: "Grover",
-      idea: "Amplifying the right amplitude",
+      idea: "Amplifying the right answer",
     },
     {
       title: "Shor",
-      idea: "The period, the Fourier transform and ciphers",
+      idea: "Periods, the Fourier transform, and breaking ciphers",
     },
     {
       title: "What it is made of",
-      idea: "A cryostat, a chip, pulses",
+      idea: "Cryostats, chips, and microwave pulses",
     },
     {
       title: "Noise and error correction",
-      idea: "Decoherence and the logical qubit",
+      idea: "Decoherence and logical qubits",
     },
     {
       title: "What comes next",
-      idea: "Where we are now, honestly",
+      idea: "Where hardware stands today, without the hype",
     },
   ],
 };

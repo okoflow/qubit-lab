@@ -20,7 +20,20 @@ The book is a cover with a table of contents and one page per chapter. Text lead
 - Code, comments, commit messages and docs are in English.
 - Chapter text stays in its own language. Russian (`content/ru.ts`) is the original; every translation is a separate file of the same shape. Never translate the original in place or replace it with English.
 - When the Russian text of a chapter changes, update every translation in the same change, or name the stale languages in your report.
-- A translation carries the meaning and the tone, not the word order. Follow `Language.md` in the target language: short sentences, one new idea per paragraph, the term for a concept chosen once and kept.
+- A translation carries the meaning and the tone, not the word order. Rewrite each section as native prose in the target language, never clause-by-clause from `ru.ts`: drop Russian elliptical fragments ("With what — in the next chapter"), OVS inversions and idioms that sound literal outside Russian. Keep every fact, number, angle, symbol, semantic tag and `{slot}` intact.
+
+## Voice and anti-AI pass
+
+Before handing over any chapter or translation, run an editorial pass over the prose:
+
+- **Vary sentence rhythm.** Do not chop a chapter into uniform 8–10 word sentences glued by colons and em-dashes. Mix short punchy lines with flowing 15–25 word sentences linked by real conjunctions (*because*, *so*, *while*, *yet*).
+- **State, do not stage.** Cut `not X, but Y` / `it isn't about X, it's about Y` contrasts unless refuting a belief the reader actually holds. Cut staged signposts (*"Notice something odd"*, *"Now the strange part"*, *"One more thing"*), trailer one-liners and double-negative closers (*"That doesn't mean it affects nothing"*). Let the numbers or the scene create the surprise.
+- **Describe physics, not the page.** Captions and hints explain the phenomenon on the sphere or graph, never the React wiring (*"the simulator computes the chances"*, *"hint from the text"*, *"an explanation appears once you answer"*).
+- **Check chapters as a batch.** Read adjacent chapter `bridge` lines, `margin-note` headers and postulate caveats side by side so two chapters never end on the same rhetorical hook (*"and it has a name: X"*) or repeat the same stock disclaimer verbatim.
+- **Target-language conventions:**
+  - **English (`en`):** active conversational voice (*Quantum Country* / *3Blue1Brown* register), straight `"..."` quotes throughout (never mix straight and curly quotes), no em-dashes (`—`), sparing colons, no stiff *"let us"* beside contractions.
+  - **Korean (`ko`):** warm conversational prose that connects clauses with `-고`, `-지만`, `-는데` and varies endings (`-죠`, `-거든요`, `-네요`, `-할까요?`, `-입니다/-합니다`) so `-요` does not repeat on every line and `예요/이에요` stays rare. Never translate "you" as `당신`; omit the pronoun or use `직접`.
+  - **Hebrew (`he`):** modern Israeli word order (negation before the verb, no Russian topicalized inversions), plural imperatives (`בדקו`, `מדדו`, `אפסו`, `התחילו`) on action buttons to match the plural `אתם` address in prose (no bare infinitives on buttons), `״...״` quotes, no em-dashes.
 
 ## Chapter text
 

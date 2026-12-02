@@ -150,7 +150,7 @@ const shoot = async (page: Page, locale: Locale): Promise<void> => {
   });
   await page.addStyleTag({
     content:
-      "*, *::before, *::after { animation: none !important; transition: none !important; } .cover { border-radius: 0 !important; }",
+      "*, *::before, *::after { animation: none !important; transition: none !important; } .cover { border-radius: 0 !important; } .locale-suggest { display: none !important; }",
   });
   await page.waitForSelector(".cover-field canvas");
   await mkdir(`${OUT}/${locale}`, {

@@ -7,5 +7,5 @@ export const en: CoverContent = {
     "computer",
     "thinks",
   ],
-  note: "This field is alive: move your cursor over it. The waves add up and cancel each other, and every quantum algorithm is built on that cancelling.",
+  note: "This wave field is live. Sweep your cursor across it to watch crests reinforce and cancel out, the exact trick every quantum algorithm runs on.",
 };
