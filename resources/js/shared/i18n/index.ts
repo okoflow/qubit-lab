@@ -5,8 +5,9 @@ import { he } from "./ui/he";
 import { ko } from "./ui/ko";
 import { ru, type UiText } from "./ui/ru";
 
+export { readLocaleChoice, saveLocaleChoice } from "./choice";
 export type { Locale } from "./locales";
-export { LOCALE_NAMES, LOCALES, localePath } from "./locales";
+export { isRightToLeft, LOCALE_NAMES, LOCALES, localePath, preferredLocale } from "./locales";
 
 const UI: Record<Locale, UiText> = {
   ru,
@@ -38,6 +39,11 @@ export const useT = (): ((key: keyof UiText) => string) => {
   return (key) => {
     return dictionary[key];
   };
+};
+
+// UI strings of another language: a suggestion to switch is written in the language it offers
+export const uiTextOf = (locale: Locale): UiText => {
+  return UI[locale];
 };
 
 // Chapter content in the page locale: a chapter holds one object of the same shape per language

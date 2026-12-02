@@ -7,7 +7,7 @@ use Inertia\Testing\AssertableInertia;
 it('shows the cover with the table of contents', function (): void {
     $this->get('/')->assertOk()->assertInertia(fn (AssertableInertia $page): AssertableInertia => $page
         ->component('cover')
-        ->where('locale', 'ru'));
+        ->where('locale', 'en'));
 });
 
 it('shows a chapter at its URL', function (string $chapter): void {
@@ -30,14 +30,21 @@ it('shows a translation under the locale prefix', function (string $locale, stri
             ->component('qubit')
             ->where('locale', $locale));
 })->with([
-    ['en', 'ltr'],
+    ['ru', 'ltr'],
     ['ko', 'ltr'],
     ['he', 'rtl'],
 ]);
 
+it('redirects old English addresses with a prefix to the unprefixed ones', function (string $from, string $to): void {
+    $this->get($from)->assertMovedPermanently()->assertRedirect($to);
+})->with([
+    ['/en', '/'],
+    ['/en/qubit', '/qubit'],
+]);
+
 it('responds 404 to an unknown chapter and an unknown locale', function (string $uri): void {
     $this->get($uri)->assertNotFound();
-})->with(['/nope', '/m1/switch/0', '/preview', '/fr/qubit', '/en/nope']);
+})->with(['/nope', '/m1/switch/0', '/preview', '/fr/qubit', '/ru/nope']);
 
 it('serves a sitemap with every page and its translations', function (): void {
     $this->app->make('config')->set('app.url', 'https://book.test');
@@ -53,6 +60,6 @@ it('serves a sitemap with every page and its translations', function (): void {
 it('shares the site URL for absolute preview links', function (): void {
     $this->app->make('config')->set('app.url', 'https://book.test');
 
-    $this->get('/en/qubit')->assertInertia(fn (AssertableInertia $page): AssertableInertia => $page
+    $this->get('/ru/qubit')->assertInertia(fn (AssertableInertia $page): AssertableInertia => $page
         ->where('appUrl', 'https://book.test'));
 });

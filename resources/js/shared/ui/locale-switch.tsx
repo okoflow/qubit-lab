@@ -1,4 +1,4 @@
-import { LOCALE_NAMES, LOCALES, localePath, useLocale, useT } from "@/shared/i18n";
+import { LOCALE_NAMES, LOCALES, localePath, saveLocaleChoice, useLocale, useT } from "@/shared/i18n";
 import { cn } from "@/shared/lib/cn";
 
 type LocaleSwitchProps = {
@@ -7,7 +7,8 @@ type LocaleSwitchProps = {
 };
 
 // Language switcher: links to the same page in other translations. Plain links, not Inertia visits:
-// switching language also changes lang and dir on <html>, which the server renders.
+// switching language also changes lang and dir on <html>, which the server renders. A language picked here
+// is remembered, so the book stops suggesting the browser's one.
 export const LocaleSwitch = ({ path }: LocaleSwitchProps) => {
   const current = useLocale();
   const t = useT();
@@ -23,6 +24,9 @@ export const LocaleSwitch = ({ path }: LocaleSwitchProps) => {
             hrefLang={locale}
             key={locale}
             lang={locale}
+            onClick={() => {
+              saveLocaleChoice(locale);
+            }}
           >
             {LOCALE_NAMES[locale]}
           </a>

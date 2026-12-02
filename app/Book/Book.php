@@ -7,7 +7,7 @@ namespace App\Book;
 final readonly class Book
 {
     /**
-     * @param  list<string>  $locales  the first locale is the primary one; its URLs have no prefix
+     * @param  list<string>  $locales  the first locale is the default one; its URLs have no prefix
      * @param  list<string>  $chapters
      */
     public function __construct(

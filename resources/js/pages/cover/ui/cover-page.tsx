@@ -1,4 +1,5 @@
 import { useContent, useT } from "@/shared/i18n";
+import { LocaleSuggest } from "@/shared/ui/locale-suggest";
 import { PageMeta } from "@/shared/ui/page-meta";
 import { en } from "../content/en";
 import { he } from "../content/he";
@@ -21,6 +22,7 @@ export const CoverPage = () => {
   return (
     <div className="book">
       <PageMeta description={t("book_about")} image="cover" path="/" title={t("book_title")} />
+      <LocaleSuggest path="/" />
       <Cover note={content.note} title={content.title} />
       <Contents />
     </div>

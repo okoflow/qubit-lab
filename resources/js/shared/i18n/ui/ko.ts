@@ -27,4 +27,7 @@ export const ko: UiText = {
   math_show: "수식 보기",
   chance_zero: "0이 나올 확률",
   chance_one: "1이 나올 확률",
+  locale_suggest: "이 책은 한국어로도 읽을 수 있어요",
+  locale_suggest_go: "한국어로 읽기",
+  locale_suggest_close: "지금 언어로 계속 읽기",
 };

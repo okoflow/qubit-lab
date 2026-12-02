@@ -25,6 +25,9 @@ export const ru = {
   math_show: "Покажи математику",
   chance_zero: "выпадет 0",
   chance_one: "выпадет 1",
+  locale_suggest: "Эта книга есть на русском",
+  locale_suggest_go: "Читать по-русски",
+  locale_suggest_close: "Остаться на этом языке",
 };
 
 export type UiText = typeof ru;

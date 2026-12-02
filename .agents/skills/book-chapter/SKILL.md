@@ -86,7 +86,7 @@ Regenerate the images when a chapter opens, when its title or idea changes, and 
 
 ## Adding a language
 
-1. Add the code to `locales` in `resources/data/book.json` and to `LOCALES`, `LOCALE_NAMES` and `LOCALE_TAGS` in `resources/js/shared/i18n/locales.ts`. The first language in the list is the default and has no address prefix; keep `ru` first.
+1. Add the code to `locales` in `resources/data/book.json` and to `LOCALES`, `LOCALE_NAMES` and `LOCALE_TAGS` in `resources/js/shared/i18n/locales.ts`. The first language in the list is the default and has no address prefix; keep `en` first. Add the language's strings for the suggestion card (`locale_suggest*`) in every UI file, and add old codes browsers send for it to `ALIASES` in `locales.ts`.
 2. Translate `shared/i18n/ui/<locale>.ts` and connect it in `UI` in `shared/i18n/index.ts`.
 3. Translate `entities/chapter/model/titles/<locale>.ts`, connect it in `TITLES` in `use-titles.ts`, and add it to the list in `chapters.test.ts`.
 4. Translate `pages/cover/content/<locale>.ts` and connect it in `CONTENT` in `pages/cover/ui/cover-page.tsx`.

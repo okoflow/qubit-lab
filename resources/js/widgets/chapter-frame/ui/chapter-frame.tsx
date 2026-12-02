@@ -3,6 +3,7 @@ import { type ReactNode, useEffect, useRef } from "react";
 import { chapterAfter, chapterBySlug, useProgress, useTitles } from "@/entities/chapter";
 import { localePath, useLocale, useT } from "@/shared/i18n";
 import { useInView } from "@/shared/lib/use-in-view";
+import { LocaleSuggest } from "@/shared/ui/locale-suggest";
 import { LocaleSwitch } from "@/shared/ui/locale-switch";
 import { PageMeta } from "@/shared/ui/page-meta";
 import { Reveal } from "@/shared/ui/reveal";
@@ -64,6 +65,7 @@ export const ChapterFrame = ({ slug, children }: ChapterFrameProps) => {
         <LocaleSwitch path={`/${slug}`} />
         <span aria-hidden="true" className="book-bar-progress" />
       </nav>
+      <LocaleSuggest path={`/${slug}`} />
       {children}
       <footer className="chapter-end" ref={end}>
         {next?.available ? (

@@ -26,4 +26,7 @@ export const he: UiText = {
   math_show: "להציג את המתמטיקה",
   chance_zero: "ייצא 0",
   chance_one: "ייצא 1",
+  locale_suggest: "הספר הזה זמין גם בעברית",
+  locale_suggest_go: "לקרוא בעברית",
+  locale_suggest_close: "להישאר בשפה הזאת",
 };

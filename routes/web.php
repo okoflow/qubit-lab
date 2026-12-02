@@ -15,6 +15,11 @@ $pages = function (string $name): void {
         ->name(sprintf('%schapter', $name));
 };
 
+$default = resolve(Book::class)->defaultLocale();
+
+Route::permanentRedirect(sprintf('/%s', $default), '/');
+Route::permanentRedirect(sprintf('/%s/{chapter}', $default), '/{chapter}')->where(['chapter' => '[a-z0-9-]+']);
+
 Route::prefix('{locale}')
     ->where(['locale' => implode('|', resolve(Book::class)->translations())])
     ->group(fn () => $pages('localized.'));

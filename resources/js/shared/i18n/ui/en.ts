@@ -27,4 +27,7 @@ export const en: UiText = {
   math_show: "Show me the math",
   chance_zero: "you get 0",
   chance_one: "you get 1",
+  locale_suggest: "This book is available in English",
+  locale_suggest_go: "Read in English",
+  locale_suggest_close: "Stay on this language",
 };

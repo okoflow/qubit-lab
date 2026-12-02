@@ -29,7 +29,7 @@ Code, comments, commit messages and docs are in English. The book text is conten
 
 ## Languages
 
-Russian is the default language and its addresses have no prefix; translations live under `/en`, `/ko`, `/he`. `SetBookLocale` sets the language from the route, and the client receives it as the shared prop `locale`. Hebrew is right-to-left: `<html dir>` comes from `Book::isRightToLeft()`.
+English is the default language and its addresses have no prefix; the other languages live under `/ru`, `/ko`, `/he`, and old `/en/...` addresses redirect to the unprefixed ones. Russian stays the original text: `ru.ts` defines the content shape. Nothing switches language by itself, because one address always serves one language; `LocaleSuggest` offers the browser's language in a corner card and stops once the reader picks a language. `SetBookLocale` sets the language from the route, and the client receives it as the shared prop `locale`. Hebrew is right-to-left: `<html dir>` comes from `Book::isRightToLeft()`.
 
 ## Skills
 
