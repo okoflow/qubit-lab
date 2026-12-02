@@ -1,5 +1,32 @@
-<svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+<svg viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
   <title>Qubit Lab</title>
-  <circle cx="16" cy="16" fill="none" r="11" stroke="#1a8f99" stroke-width="3" />
-  <circle cx="16" cy="16" fill="#d9a62e" r="4" />
+  <defs>
+    <radialGradient cx="38%" cy="32%" id="bg" r="72%">
+      <stop offset="0%" stop-color="#101d38" />
+      <stop offset="100%" stop-color="#04060d" />
+    </radialGradient>
+    <linearGradient id="rim" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0%" stop-color="#6fe3ff" stop-opacity="0.92" />
+      <stop offset="50%" stop-color="#5aa9d6" stop-opacity="0.58" />
+      <stop offset="100%" stop-color="#ff5fa8" stop-opacity="0.92" />
+    </linearGradient>
+  </defs>
+  <rect fill="url(#bg)" height="512" rx="112" width="512" />
+  <ellipse cx="256" cy="256" fill="none" rx="174" ry="54" stroke="#5aa9d6" stroke-opacity="0.44" stroke-width="14" />
+  <circle cx="256" cy="256" fill="none" r="174" stroke="url(#rim)" stroke-width="20" />
+  <line
+    stroke="#5aa9d6"
+    stroke-dasharray="14 14"
+    stroke-opacity="0.28"
+    stroke-width="10"
+    x1="256"
+    x2="256"
+    y1="82"
+    y2="430"
+  />
+  <circle cx="256" cy="82" fill="#6fe3ff" r="24" />
+  <circle cx="256" cy="430" fill="#ff5fa8" r="24" />
+  <line stroke="#ffc857" stroke-linecap="round" stroke-width="28" x1="256" x2="364" y1="256" y2="162" />
+  <polygon fill="#ffc857" points="400,131 334,146 372,190" />
+  <circle cx="256" cy="256" fill="#ffc857" r="20" />
 </svg>
