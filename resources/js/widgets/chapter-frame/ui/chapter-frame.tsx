@@ -8,13 +8,14 @@ import { LocaleSwitch } from "@/shared/ui/locale-switch";
 import { PageMeta } from "@/shared/ui/page-meta";
 import { Reveal } from "@/shared/ui/reveal";
 import { Rich } from "@/shared/ui/rich";
+import { useBarTone } from "../lib/use-bar-tone";
 
 type ChapterFrameProps = {
   slug: string;
   children: ReactNode;
 };
 
-// Chapter frame: a thin header with a way back, languages and a reading progress bar; at the end, a link to the next chapter.
+// Chapter frame: a thin header with a way back, languages and a reading progress bar, light over the page and dark over a scene; at the end, a link to the next chapter.
 // A chapter counts as read once the reader reaches the end of the page.
 export const ChapterFrame = ({ slug, children }: ChapterFrameProps) => {
   const chapter = chapterBySlug(slug);
@@ -24,6 +25,8 @@ export const ChapterFrame = ({ slug, children }: ChapterFrameProps) => {
   const { labelOf, titleOf, ideaOf } = useTitles();
   const end = useRef<HTMLElement>(null);
   const reachedEnd = useInView(end);
+  const bar = useRef<HTMLElement>(null);
+  const barTone = useBarTone(bar);
   const markRead = useProgress((state) => {
     return state.markRead;
   });
@@ -55,7 +58,7 @@ export const ChapterFrame = ({ slug, children }: ChapterFrameProps) => {
         path={`/${slug}`}
         title={`${titleOf(chapter)} — ${t("book_title")}`}
       />
-      <nav className="book-bar">
+      <nav className="book-bar" data-tone={barTone} ref={bar}>
         <Link className="book-bar-back" href={localePath(locale, "/")}>
           {t("nav_contents")}
         </Link>
