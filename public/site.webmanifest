@@ -2,7 +2,7 @@
   "name": "How a Quantum Computer Thinks",
   "short_name": "Qubit Lab",
   "start_url": "/",
-  "display": "browser",
+  "display": "standalone",
   "background_color": "#04060d",
   "theme_color": "#FBF9F4",
   "icons": [
