@@ -8,12 +8,16 @@ A quantum computer does not "try every answer at once". It arranges a calculatio
 wrong answers cancel each other out, the way waves do. This book shows that cancelling, step by step,
 with figures you can grab, turn and break.
 
-It reads like a good series of essays: one long page per chapter, from simple to hard. Where a
-textbook would have a picture, there is a real simulation driven by your scrolling and your hands.
-Formulas come one at a time, always *after* the figure they describe, and every new symbol is
-explained in words next to it.
+It reads like a series of essays: one long page per chapter, from simple to hard. Where a textbook
+would have a picture, there is a real simulation driven by your scrolling and your hands. Formulas
+come one at a time, always *after* the figure they describe, and every new symbol is explained in
+words next to it.
 
-Russian is the original language; English, Korean and Hebrew translations live next to it.
+English is the default reading language and has no address prefix (`/`). Russian (`/ru`), Korean
+(`/ko`) and Hebrew (`/he`, right-to-left) live beside it. Russian is still the original text the
+other languages are translated from; Korean and Hebrew have not been proofread by native speakers
+yet. When your browser language is one of the book's languages, a small corner card suggests it.
+Nothing switches language automatically.
 
 ## Place your bet
 
@@ -39,13 +43,14 @@ Why the angle is halved is the subject of chapter 2.
 | 2 | Measurement | the arrow snaps to a pole, and a thousand shots pile up into a histogram | ✅ |
 | 3 | Gates are rotations | X, H, Z as turns of the sphere, and why two H's undo each other | ✅ |
 | 4 | Phase | what a measurement cannot see | |
-| 5 | Amplitude clocks | two paths meet tail to head, and one detector goes dark | |
+| 5 | Amplitudes as clock hands | two paths meet tail to head, and one detector goes dark | |
 | 6 | The bomb you must not touch | finding a bomb without setting it off | |
 | 7–9 | Two qubits, entanglement, teleportation | two spheres whose arrows vanish into the thread between them | |
-| 10–12 | Deutsch–Jozsa, Grover, Shor | amplitude bars pulled up by "reflection about the mean" | |
-| 13–15 | Hardware, noise and error correction, what's next | a descent into a cryostat, from 300 K to 15 mK | |
+| 10–12 | The first advantage (Deutsch–Jozsa), Grover, Shor | amplitude bars pulled up by "reflection about the mean" | |
+| 13–15 | Hardware, noise and error correction, what comes next | a descent into a cryostat, from 300 K to 15 mK | |
 
-Chapters open one at a time. Nothing is locked: no accounts, no points, no streaks.
+Chapters 0–3 are written and open; the rest are planned and open one at a time. Nothing is locked:
+no accounts, no points, no streaks.
 
 ## A real simulator, not drawn animations
 
@@ -70,12 +75,14 @@ That is chapter 8.
 
 ## Stack
 
-Laravel 13 and Inertia 3 with server-side rendering, so the text is in the HTML and readable before any
-script runs. React 19 with the React Compiler, three.js through React Three Fiber for the scenes, which
-load lazily and sleep off-screen. Feature-Sliced Design on the frontend. Biome, ast-grep, knip, jscpd,
-PHPStan, Rector, Pint, Pest and `bun test` keep it honest.
+Laravel 13 and Inertia 3 with server-side rendering, so the text is in the HTML and readable before
+any script runs. React 19 with the React Compiler, three.js through React Three Fiber for the scenes,
+which load lazily and sleep off-screen. Feature-Sliced Design on the frontend. Biome, ast-grep, knip,
+jscpd, PHPStan, Rector, Pint, Pest and `bun test` keep it honest.
 
-## Run it
+## How to run
+
+Requires PHP 8.5+, Composer and Bun. No database is needed (sessions and cache use files).
 
 ```sh
 composer install && bun install
@@ -84,32 +91,56 @@ bun run dev                     # Vite on http://127.0.0.1:5190
 php artisan serve               # the book on http://127.0.0.1:8000
 ```
 
-For a production-like run: `bun run build`, then `php artisan inertia:start-ssr` next to the server.
-`php artisan qubit:export` pre-renders every page in every language, plus `sitemap.xml` and
-`robots.txt`, into `public/static` for hosting without PHP (keep the SSR server running while it works).
+If old HTML shows up after an edit in development, clear the response cache:
+`php artisan responsecache:clear`.
+
+### Production build and static export
+
+Build the client and SSR bundles, then run the SSR server alongside Laravel:
+
+```sh
+bun run build
+php artisan inertia:start-ssr
+```
+
+With the SSR server running, you can export the whole site as static HTML into `public/static`
+(every page in every language, plus `sitemap.xml` and `robots.txt`):
+
+```sh
+php artisan qubit:export
+```
+
+### Checks
 
 | Command | What it does |
 | --- | --- |
-| `bun run fix && bun run check` | format and lint JS/TS/CSS/JSON, ast-grep rules |
-| `bun run types:check` | TypeScript |
-| `bun test` | the simulator core, the contents, chapter calculations |
+| `bun run fix && bun run check` | format and lint JS, TS, CSS and JSON (Biome and ast-grep) |
+| `bun run types:check` | TypeScript type check |
+| `bun run lint:unused` | unused files, exports and types (knip) |
+| `bun run lint:duplication` | duplicate code check (jscpd) |
+| `bun test` | simulator core, table of contents and chapter calculations |
 | `bun run smoke` | server-renders every page in every language |
-| `bun run og` | preview images for social networks from the running app |
-| `composer test`, `composer types:check` | Pest, PHPStan |
+| `bun run og` | link preview images from the running app (defaults to `http://127.0.0.1:8017`, needs local Chrome) |
+| `composer lint`, `composer lint:check` | PHP formatting with Pint (`lint` fixes, `lint:check` reports) |
+| `composer types:check` | PHPStan and Larastan |
+| `composer refactor:check` | Rector dry run |
+| `composer test` | Pest tests (routes, architecture, static export) |
 
-## Write with us, with or without an agent
+## How to contribute
+
+The most welcome contributions are corrections ("this sentence is wrong"), native-speaker reviews of
+the Korean and Hebrew translations, new translations, and figures that make an idea visible. Open an
+issue before starting a whole chapter so two people don't write the same one.
 
 The repository carries its own guide for humans and coding agents alike:
 
-- [`AGENTS.md`](AGENTS.md): how the book is built, the rules, the commands. Claude Code reads it through `CLAUDE.md`.
-- [`.agents/skills`](.agents/skills): rules for chapters and translations (`book-chapter`), the backend,
-  the frontend, the design system and the tooling. Claude Code picks them up from `.claude/skills`.
-- [`docs/theory`](docs/theory): an Obsidian vault with source reviews, a note per chapter, the formula
-  ladder and the language rules. A chapter's text is written from its note.
-
-The most welcome contributions are corrections ("this sentence is wrong"), translations and reviews by
-native speakers, and figures that make an idea visible. Open an issue before starting a whole chapter,
-so that two people don't write the same one.
+- [`AGENTS.md`](AGENTS.md): how the book is built, the rules and the commands. Claude Code reads it
+  through [`CLAUDE.md`](CLAUDE.md).
+- [`.agents/skills`](.agents/skills): rules for chapters and translations (`book-chapter`), the
+  backend, the frontend, the design system and the tooling. Claude Code picks them up from
+  `.claude/skills`.
+- [`docs/theory`](docs/theory): an Obsidian vault with source reviews, a note per chapter, the
+  formula ladder and the language rules. A chapter's text is written from its note.
 
 ## License
 
