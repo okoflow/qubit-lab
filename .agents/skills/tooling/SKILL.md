@@ -5,7 +5,9 @@ description: The checks of this repository and their configs - which command run
 
 # Tooling
 
-One project, no monorepo: configs live in the root and in `config/`. There is no Docker and no CI; checks run locally through the commands below and the lefthook hooks. Review commands for the config conventions: `reference/hygiene.md`.
+One project, no monorepo: configs live in the root and in `config/`. There is no CI; checks run locally through the commands below and the lefthook hooks. Review commands for the config conventions: `reference/hygiene.md`.
+
+`Dockerfile` and `compose.yaml` only run the built book for readers: the image installs production PHP packages, builds the client and SSR bundles, and `docker/start.sh` starts the SSR server and `php artisan serve`. Development and checks stay native. When a build step, a PHP extension or the SSR start changes, update the image and check that `docker compose up --build` serves http://localhost:8000.
 
 ## Run everything
 

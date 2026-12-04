@@ -53,11 +53,16 @@ Read the matching skill in `.agents/skills/` before you change anything it cover
 - CSS uses only logical properties (`inset-inline-start`, `margin-inline`). Scenes mirror by `dir`.
 - Scenes (`Canvas`) are loaded with `lazy`, mount only on the client and draw no frames off-screen. Scene colours come from `shared/config/scene.ts`.
 - `shared/quantum` imports nothing from React, three or the DOM.
-- One project, no monorepo and no Docker: paths are root-level, and the app runs with `php artisan serve` and `bun run dev`.
+- One project, no monorepo: paths are root-level. Development runs natively with `php artisan serve` and `bun run dev`; `compose.yaml` only runs the built book for readers (`docker compose up`, http://localhost:8000).
 
 ## Commands
 
+Native setup needs PHP 8.5+, Composer and Bun; no database is used.
+
 ```sh
+composer install && bun install
+cp .env.example .env && php artisan key:generate
+
 bun run dev                         # Vite on 127.0.0.1:5190
 php artisan serve                   # the book on 127.0.0.1:8000
 
@@ -76,6 +81,7 @@ composer refactor:check             # Rector, dry run
 composer test                       # Pest: routes, architecture, export
 
 php artisan qubit:export            # static HTML of every page into public/static
+docker compose up                   # the built book with SSR on http://localhost:8000
 ```
 
 Before you finish a change, run the commands above for the parts you touched, and name in your report any check you did not run. `lefthook` runs the same set on pre-push.
