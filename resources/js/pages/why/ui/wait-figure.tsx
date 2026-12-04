@@ -12,6 +12,20 @@ const position = (seconds: number): number => {
   return Math.min(100, Math.max(0, ((Math.log10(seconds) - SCALE_FROM) / SCALE_SPAN) * 100));
 };
 
+// Where a leader line meets its label, in percent of the width: the outer labels hug the edges,
+// the inner ones sit in the middle of equal columns
+const anchorOf = (index: number, count: number): number => {
+  if (index === 0) {
+    return 1;
+  }
+
+  if (index === count - 1) {
+    return 99;
+  }
+
+  return ((index + 0.5) / count) * 100;
+};
+
 type WaitFigureProps = {
   switches: number;
   onSwitches: (switches: number) => void;
@@ -71,6 +85,22 @@ export const WaitFigure = ({ switches, onSwitches }: WaitFigureProps) => {
             </span>
           );
         })}
+      </div>
+      {/* On a phone the marks sit too close for their labels: the labels move into an even row joined by leader lines */}
+      <div aria-hidden="true" className="wait-leaders">
+        <svg aria-hidden="true" className="wait-leader-lines" preserveAspectRatio="none" viewBox="0 0 100 24">
+          {marks.map((mark, index) => {
+            const tick = position(mark.seconds);
+            const anchor = anchorOf(index, marks.length);
+
+            return <path d={`M${tick} 0 V5 L${anchor} 19 V24`} key={mark.label} />;
+          })}
+        </svg>
+        <div className="wait-leader-labels">
+          {marks.map((mark) => {
+            return <span key={mark.label}>{mark.label}</span>;
+          })}
+        </div>
       </div>
       <TaskSlider
         display={String(switches)}
