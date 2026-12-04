@@ -8,6 +8,10 @@ import { DRAWN, DRAWN_STOP, stopAt, switchesAt } from "../lib/doubling";
 import { POINTS_FRAGMENT, POINTS_VERTEX, TILES_FRAGMENT } from "../lib/points-shader";
 
 const COUNT = 2 ** DRAWN;
+// Stacked layout, in CSS pixels and shares of the height: the readout with a two-line comparison ends near 150px,
+// and the text card takes up to about a third of the screen
+const READOUT_SPACE = 168;
+const CARD_SHARE = 0.3;
 
 // Even bits of the index go to the column, odd bits to the row.
 const createGeometry = (): BufferGeometry => {
@@ -109,8 +113,11 @@ const Field = ({ progress, onSwitches }: FieldProps) => {
 
     const columns = 2 ** spread.current.x;
     const rows = 2 ** spread.current.y;
+    // Stacked layout: the field sits between the readout with its comparison line and the text card below
+    const top = wide ? 0 : READOUT_SPACE;
+    const bottom = wide ? 0 : height * CARD_SHARE;
     const boxWidth = (wide ? 0.44 : 0.86) * width;
-    const boxHeight = (wide ? 0.76 : 0.5) * height;
+    const boxHeight = wide ? 0.76 * height : height - top - bottom;
     const cell = Math.min(boxWidth / columns, boxHeight / rows);
     // After the last drawn doubling, the points give way to the zoom-out over two switches
     const fade = Math.min(1, Math.max(0, (shown.current - DRAWN) / 2));
@@ -125,7 +132,7 @@ const Field = ({ progress, onSwitches }: FieldProps) => {
     // The field sits opposite the text: on the left in right-to-left scripts
     const side = document.documentElement.dir === "rtl" ? -1 : 1;
 
-    uniforms.uCenter.value.set(wide ? 0.44 * side : 0, wide ? 0 : 0.34);
+    uniforms.uCenter.value.set(wide ? 0.44 * side : 0, wide ? 0 : 1 - (2 * (top + boxHeight / 2)) / height);
     uniforms.uSize.value = Math.min(46, Math.max(1, cell * 0.66)) * state.viewport.dpr;
     uniforms.uRound.value = cell > 4 ? 1 : 0;
     uniforms.uFade.value = fade;
