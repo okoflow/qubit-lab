@@ -9,8 +9,5 @@ parameters:
         - %currentWorkingDirectory%/routes/
         - %currentWorkingDirectory%/tests/
 
-    excludePaths:
-        - %currentWorkingDirectory%/config/rector/
-
     configDirectories:
         - %currentWorkingDirectory%/config/

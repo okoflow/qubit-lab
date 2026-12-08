@@ -18,7 +18,7 @@
     "smoke": "bun tools/smoke.tsx",
     "test": "bun test",
     "test:ast": "ast-grep test --skip-snapshot-tests",
-    "types:check": "tsc -p config/typescript/tsconfig.tooling.json && tsc"
+    "types:check": "tsc -p tooling/typescript/tsconfig.tooling.json && tsc"
   },
   "dependencies": {
     "@inertiajs/react": "3.7.1",

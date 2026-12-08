@@ -29,7 +29,7 @@ git grep -nE 'execSync|spawnSync|child_process|Bun\.spawn|parseFiles' -- config 
 Compare the scope and meaning of rules against the "Owners" table in `SKILL.md`, including the Ultracite presets. The command lists where rules are declared; it does not compare semantics.
 
 ```sh
-git grep -nE '(^id:|toUse|toBeFinal|toUseStrictTypes|function:|method:|class:|noRestrictedImports)' -- config/phpstan/disallowed.neon tests/Unit/ArchTest.php config/ast-grep/rules biome.jsonc
+git grep -nE '(^id:|toUse|toBeFinal|toUseStrictTypes|function:|method:|class:|noRestrictedImports)' -- tooling/phpstan/disallowed.neon tests/Unit/ArchTest.php tooling/ast-grep/rules biome.jsonc
 ```
 
 ## `hyg-no-ignore`
@@ -37,7 +37,7 @@ git grep -nE '(^id:|toUse|toBeFinal|toUseStrictTypes|function:|method:|class:|no
 Suppression directives in tracked files. Markdown, ast-grep test data and the skills are excluded. The first two commands must print nothing. The third prints every `biome-ignore` without a rule name and a reason; for the ones with a reason, check that the rule really cannot see the invariant.
 
 ```sh
-git grep -nI -E '@phpstan-ignore|phpstan-baseline|ast-grep-ignore|@ts-ignore|@ts-expect-error|@ts-nocheck|eslint-disable' -- ':!*.md' ':!config/ast-grep/tests/**' ':!.agents/**'
+git grep -nI -E '@phpstan-ignore|phpstan-baseline|ast-grep-ignore|@ts-ignore|@ts-expect-error|@ts-nocheck|eslint-disable' -- ':!*.md' ':!tooling/ast-grep/tests/**' ':!.agents/**'
 
 git grep -nI 'ignoreErrors' -- '*.neon'
 
@@ -62,11 +62,11 @@ done
 
 ## `hyg-rule-id-in-skill`
 
-Mismatch between rules and skills in both directions. First output: an ast-grep rule `id` or a `# <id>` entry in `config/phpstan/disallowed.neon` that no skill mentions. Second output: an id on a "Checked by:" line with no rule behind it. An id ending in `*` in a skill covers a family.
+Mismatch between rules and skills in both directions. First output: an ast-grep rule `id` or a `# <id>` entry in `tooling/phpstan/disallowed.neon` that no skill mentions. Second output: an id on a "Checked by:" line with no rule behind it. An id ending in `*` in a skill covers a family.
 
 ```sh
-rules=$({ grep -rh '^id:' config/ast-grep/rules | sed 's/^id: *//'
-  grep -hoE '^ *# [a-z]+-[a-z0-9-]+' config/phpstan/disallowed.neon | sed 's/.*# //'
+rules=$({ grep -rh '^id:' tooling/ast-grep/rules | sed 's/^id: *//'
+  grep -hoE '^ *# [a-z]+-[a-z0-9-]+' tooling/phpstan/disallowed.neon | sed 's/.*# //'
 } | sort -u)
 
 mentions=$(grep -rhoE '`(php|react|styles|fsd|types|ui|ts)-[a-z0-9-]*\*?`' .agents/skills | tr -d '`' | sed 's/\*$/[a-z0-9-]*/' | sort -u | paste -sd'|' -)

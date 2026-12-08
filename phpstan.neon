@@ -1,2 +1,2 @@
 includes:
-    - config/phpstan/app.neon
+    - tooling/phpstan/app.neon
