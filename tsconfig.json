@@ -11,7 +11,7 @@
       "vite/client"
     ]
   },
-  "extends": "./config/typescript/tsconfig.base.json",
+  "extends": "./tooling/typescript/tsconfig.base.json",
   "include": [
     "${configDir}/resources/js",
     "${configDir}/tools"

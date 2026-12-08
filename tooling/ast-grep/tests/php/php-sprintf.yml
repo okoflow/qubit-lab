@@ -16,7 +16,7 @@ valid:
   - |
     <?php
 
-    $path = sprintf('%s/../../config/rector/shared.php', __DIR__);
+    $path = sprintf('%s/../../tooling/rector/shared.php', __DIR__);
   - |
     <?php
 
@@ -55,7 +55,7 @@ invalid:
   - |
     <?php
 
-    $path = __DIR__.'/../../config/rector/shared.php';
+    $path = __DIR__.'/../../tooling/rector/shared.php';
   - |
     <?php
 

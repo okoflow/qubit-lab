@@ -13,4 +13,5 @@ note: 'laravel-backend: php-no-comments'
 severity: error
 
 files:
+  - tooling/rector/*.php
   - '{app,bootstrap,config,routes,tests}/**/*.php'

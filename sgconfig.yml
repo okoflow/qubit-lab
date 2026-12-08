@@ -1,13 +1,13 @@
 ruleDirs:
-  - config/ast-grep/rules
+  - tooling/ast-grep/rules
 
 testConfigs:
-  - testDir: config/ast-grep/tests/css
-  - testDir: config/ast-grep/tests/php
-  - testDir: config/ast-grep/tests/ts
+  - testDir: tooling/ast-grep/tests/css
+  - testDir: tooling/ast-grep/tests/php
+  - testDir: tooling/ast-grep/tests/ts
 
 utilDirs:
-  - config/ast-grep/utils
+  - tooling/ast-grep/utils
 
 languageGlobs:
   tsx:

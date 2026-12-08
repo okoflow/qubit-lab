@@ -27,4 +27,5 @@ severity: error
 
 files:
   - config/**/*.php
+  - tooling/rector/*.php
   - '{app,bootstrap,config,routes,tests}/**/*.php'

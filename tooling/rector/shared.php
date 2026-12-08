@@ -15,7 +15,7 @@ use Rector\TypeDeclaration\Rector\StmtsAwareInterface\SafeDeclareStrictTypesRect
 use RectorLaravel\Rector\StaticCall\DispatchToHelperFunctionsRector;
 use RectorLaravel\Set\LaravelSetList;
 
-return static function (string $directory, array $patterns = ['app', 'bootstrap/app.php', 'config', 'routes', 'tests']): RectorConfigBuilder {
+return static function (string $directory, array $patterns = ['tooling/rector', 'app', 'bootstrap/app.php', 'config', 'routes', 'tests']): RectorConfigBuilder {
     $paths = array_merge(...array_map(
         static fn (string $pattern): array => glob(sprintf('%s/%s', $directory, $pattern), GLOB_BRACE) ?: [],
         $patterns,

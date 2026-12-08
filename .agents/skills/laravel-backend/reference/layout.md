@@ -12,7 +12,7 @@ app/
 bootstrap/app.php         routing, order of the web middleware group
 bootstrap/providers.php   provider list
 config/                   one file per concern
-config/phpstan, config/rector, config/ast-grep   check configs (tooling skill)
+tooling/phpstan, tooling/rector, tooling/ast-grep   check configs (tooling skill)
 resources/data/book.json  open chapters and locales; the first locale is the default one
 resources/views/app.blade.php   the only Blade view: <html lang dir>, Vite entry, Inertia head and app
 resources/js/             frontend (frontend-fsd skill); types/generated.d.ts is generated from PHP

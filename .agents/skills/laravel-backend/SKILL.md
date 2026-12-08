@@ -15,7 +15,7 @@ The server is small: it serves Inertia pages with server-side rendering, sets th
 
 Run: `php artisan serve` and `bun run dev`. Checks: `composer lint:check`, `composer types:check`, `composer refactor:check`, `composer test`, and `bun run check` for the `php-*` ast-grep rules. `composer lint` and `bun run fix` apply the automatic fixes. How the checks are configured: the `tooling` skill.
 
-Every rule ends with "Checked by:". A backticked `php-*` id is an ast-grep rule in `config/ast-grep/rules/php/` unless marked "(PHPStan)", which means an entry in `config/phpstan/disallowed.neon`. "review" means no tool catches it.
+Every rule ends with "Checked by:". A backticked `php-*` id is an ast-grep rule in `tooling/ast-grep/rules/php/` unless marked "(PHPStan)", which means an entry in `tooling/phpstan/disallowed.neon`. "review" means no tool catches it.
 
 ## Gotchas
 
@@ -120,7 +120,7 @@ The app has no Data classes or enums yet; the first ones follow these rules.
 
 ## PHPStan disallowed calls
 
-All entries of `config/phpstan/disallowed.neon`. Several guard code the book does not have yet (database, HTTP client, encryption) and apply from the first such file.
+All entries of `tooling/phpstan/disallowed.neon`. Several guard code the book does not have yet (database, HTTP client, encryption) and apply from the first such file.
 
 | Id | Banned | Allowed in | Use instead |
 | --- | --- | --- | --- |
