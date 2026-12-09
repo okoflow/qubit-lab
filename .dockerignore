@@ -1,14 +1,31 @@
-.git
-.env
+# Dependencies
+
 node_modules
 vendor
-public/build
-public/hot
-public/static
-bootstrap/ssr
+
+# Build
+
 bootstrap/cache/*.php
-storage/logs/*
+bootstrap/ssr
+public/build
+public/static
+
+# Runtime
+
+public/hot
 storage/framework/cache/data/*
 storage/framework/sessions/*
 storage/framework/views/*
+storage/logs/*
+
+# Secrets
+
+.env
+
+# Documentation
+
 docs
+
+# Version Control
+
+.git
