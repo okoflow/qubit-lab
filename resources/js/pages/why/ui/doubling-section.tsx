@@ -27,6 +27,7 @@ export const DoublingSection = () => {
 
   return (
     <Scrolly
+      id="doubling"
       lines={scene.lines.map((line) => {
         return <Rich key={line} text={line} />;
       })}

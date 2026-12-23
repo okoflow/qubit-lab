@@ -972,10 +972,75 @@ a.chapter-next:hover .chapter-next-title {
 }
 .chapter-back {
   inline-size: fit-content;
-  margin-block-start: 14px;
   font-family: var(--font-label);
   font-size: 0.82rem;
-  color: var(--scene-action);
+  color: var(--scene-soft);
+  text-decoration: none;
+  border-block-end: 1px solid color-mix(in oklch, currentcolor 35%, transparent);
+}
+.chapter-back:hover {
+  color: var(--scene-text);
+}
+.chapter-waiting-note {
+  max-inline-size: 36em;
+  margin: 4px 0 0;
+  font-size: 0.96em;
+  line-height: 1.5;
+  color: var(--scene-soft);
+}
+.chapter-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 16px;
+  align-items: center;
+  margin-block-start: 16px;
+}
+.chapter-action {
+  display: inline-flex;
+  align-items: center;
+  padding: 11px 18px;
+  font-family: var(--font-label);
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--scene-text);
+  text-decoration: none;
+  border: 1px solid color-mix(in oklch, var(--scene-text) 24%, transparent);
+  border-radius: 999px;
+}
+.chapter-action:hover {
+  border-color: var(--scene-text);
+}
+.chapter-action.primary {
+  color: var(--scene-base);
+  background: var(--scene-action);
+  border-color: var(--scene-action);
+}
+.chapter-action.primary:hover {
+  background: var(--scene-text);
+  border-color: var(--scene-text);
+}
+.chapter-feedback {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  align-items: center;
+  justify-content: center;
+  padding: 18px 12px 10px;
+  font-family: var(--font-label);
+  font-size: 0.8rem;
+  color: var(--soft);
+}
+.chapter-feedback a {
+  color: var(--ink);
+  text-decoration: none;
+  border-block-end: 1px solid var(--rule);
+}
+.chapter-feedback a:hover {
+  color: var(--w-state);
+  border-block-end-color: var(--w-state);
+}
+.book [id] {
+  scroll-margin-block-start: 64px;
 }
 
 /* table of contents */
@@ -1061,6 +1126,36 @@ a.toc-link:hover {
   .toc-idea {
     grid-column: 2 / -1;
   }
+}
+.book-colophon {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  align-items: baseline;
+  justify-content: space-between;
+  padding-block-start: 24px;
+  margin-block-start: 3rem;
+  font-family: var(--font-label);
+  font-size: 0.82rem;
+  color: var(--soft);
+  border-block-start: 1px solid var(--rule);
+}
+.book-colophon-note {
+  margin: 0;
+}
+.book-colophon-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 20px;
+}
+.book-colophon-links a {
+  color: var(--ink);
+  text-decoration: none;
+  border-block-end: 1px solid var(--rule);
+}
+.book-colophon-links a:hover {
+  color: var(--w-state);
+  border-block-end-color: var(--w-state);
 }
 
 /* numbers with exponents */

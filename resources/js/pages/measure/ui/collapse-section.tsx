@@ -22,6 +22,7 @@ export const CollapseSection = () => {
 
   return (
     <Scrolly
+      id="collapse"
       lines={scene.lines.map((line) => {
         return <Rich key={line} text={line} />;
       })}

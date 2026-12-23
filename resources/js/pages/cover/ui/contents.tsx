@@ -1,7 +1,8 @@
-import { Link } from "@inertiajs/react";
+import { Link, usePage } from "@inertiajs/react";
 import { useEffect } from "react";
 import { type Chapter, PARTS, useProgress, useTitles } from "@/entities/chapter";
 import { localePath, useLocale, useT } from "@/shared/i18n";
+import { trackEvent } from "@/shared/lib/analytics";
 import { cn } from "@/shared/lib/cn";
 import { StartLink } from "./start-link";
 
@@ -42,6 +43,8 @@ const Row = ({ chapter, read }: RowProps) => {
 
 // Table of contents: all sixteen chapters are visible at once; written ones are open.
 export const Contents = () => {
+  const { links } = usePage().props;
+  const locale = useLocale();
   const t = useT();
   const { titles } = useTitles();
   const read = useProgress((state) => {
@@ -50,6 +53,15 @@ export const Contents = () => {
   const hydrate = useProgress((state) => {
     return state.hydrate;
   });
+  const hasUpdatesLink = links.updates !== links.repo;
+
+  const trackOutbound = (target: string) => {
+    trackEvent("link_click", {
+      target,
+      place: "cover_colophon",
+      locale,
+    });
+  };
 
   useEffect(() => {
     hydrate();
@@ -75,6 +87,43 @@ export const Contents = () => {
           </div>
         );
       })}
+      <footer className="book-colophon">
+        <p className="book-colophon-note">{t("colophon_note")}</p>
+        <div className="book-colophon-links">
+          {hasUpdatesLink ? (
+            <a
+              href={links.updates}
+              onClick={() => {
+                trackOutbound("updates");
+              }}
+              rel="noreferrer"
+              target="_blank"
+            >
+              {t("action_updates")}
+            </a>
+          ) : null}
+          <a
+            href={links.feedback}
+            onClick={() => {
+              trackOutbound("feedback");
+            }}
+            rel="noreferrer"
+            target="_blank"
+          >
+            {t("action_feedback")}
+          </a>
+          <a
+            href={links.repo}
+            onClick={() => {
+              trackOutbound("repo");
+            }}
+            rel="noreferrer"
+            target="_blank"
+          >
+            {t("action_github")}
+          </a>
+        </div>
+      </footer>
     </section>
   );
 };

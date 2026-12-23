@@ -28,7 +28,7 @@ export const WhyChapter = () => {
       <DoublingSection />
 
       <article className="prose">
-        <Reveal>
+        <Reveal id="switches">
           <h2 className="section-title">{content.wait.title}</h2>
           <p>
             <Rich
@@ -67,7 +67,7 @@ export const WhyChapter = () => {
           })}
         </Reveal>
 
-        <Reveal>
+        <Reveal id="limits">
           <h2 className="section-title">{content.limits.title}</h2>
           <ul className="summary">
             {content.limits.list.map((line) => {

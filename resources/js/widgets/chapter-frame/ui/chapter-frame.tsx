@@ -1,7 +1,8 @@
-import { Link } from "@inertiajs/react";
+import { Link, usePage } from "@inertiajs/react";
 import { type ReactNode, useEffect, useRef } from "react";
 import { chapterAfter, chapterBySlug, useProgress, useTitles } from "@/entities/chapter";
 import { localePath, useLocale, useT } from "@/shared/i18n";
+import { trackEvent } from "@/shared/lib/analytics";
 import { useInView } from "@/shared/lib/use-in-view";
 import { LocaleSuggest } from "@/shared/ui/locale-suggest";
 import { LocaleSwitch } from "@/shared/ui/locale-switch";
@@ -18,12 +19,14 @@ type ChapterFrameProps = {
 // Chapter frame: a thin header with a way back, languages and a reading progress bar, light over the page and dark over a scene; at the end, a link to the next chapter.
 // A chapter counts as read once the reader reaches the end of the page.
 export const ChapterFrame = ({ slug, children }: ChapterFrameProps) => {
+  const { links } = usePage().props;
   const chapter = chapterBySlug(slug);
   const next = chapterAfter(chapter);
   const locale = useLocale();
   const t = useT();
   const { labelOf, titleOf, ideaOf } = useTitles();
   const end = useRef<HTMLElement>(null);
+  const trackedRead = useRef<string | null>(null);
   const reachedEnd = useInView(end);
   const bar = useRef<HTMLElement>(null);
   const barTone = useBarTone(bar);
@@ -34,6 +37,15 @@ export const ChapterFrame = ({ slug, children }: ChapterFrameProps) => {
     return state.hydrate;
   });
 
+  const trackOutbound = (target: string, place: string) => {
+    trackEvent("link_click", {
+      target,
+      place,
+      chapter: slug,
+      locale,
+    });
+  };
+
   useEffect(() => {
     hydrate();
   }, [
@@ -41,13 +53,34 @@ export const ChapterFrame = ({ slug, children }: ChapterFrameProps) => {
   ]);
 
   useEffect(() => {
-    if (reachedEnd) {
-      markRead(slug);
+    trackEvent("chapter_open", {
+      chapter: slug,
+      locale,
+    });
+  }, [
+    slug,
+    locale,
+  ]);
+
+  useEffect(() => {
+    if (!reachedEnd) {
+      return;
+    }
+
+    markRead(slug);
+
+    if (trackedRead.current !== slug) {
+      trackedRead.current = slug;
+      trackEvent("chapter_read", {
+        chapter: slug,
+        locale,
+      });
     }
   }, [
     reachedEnd,
     markRead,
     slug,
+    locale,
   ]);
 
   return (
@@ -87,11 +120,59 @@ export const ChapterFrame = ({ slug, children }: ChapterFrameProps) => {
                 {labelOf(next)}. {titleOf(next)}
               </span>
             ) : null}
-            <Link className="chapter-back" href={localePath(locale, "/")}>
-              {t("chapter_back")}
-            </Link>
+            <p className="chapter-waiting-note">{t("chapter_waiting_note")}</p>
+            <div className="chapter-actions">
+              <a
+                className="chapter-action primary"
+                href={links.updates}
+                onClick={() => {
+                  trackOutbound("updates", "chapter_end");
+                }}
+                rel="noreferrer"
+                target="_blank"
+              >
+                {t("action_updates")}
+              </a>
+              <a
+                className="chapter-action"
+                href={links.feedback}
+                onClick={() => {
+                  trackOutbound("feedback", "chapter_end");
+                }}
+                rel="noreferrer"
+                target="_blank"
+              >
+                {t("action_feedback")}
+              </a>
+              <Link className="chapter-back" href={localePath(locale, "/")}>
+                {t("chapter_back")}
+              </Link>
+            </div>
           </div>
         )}
+        <div className="chapter-feedback">
+          <span>{t("feedback_prompt")}</span>
+          <a
+            href={links.feedback}
+            onClick={() => {
+              trackOutbound("feedback", "chapter_footer");
+            }}
+            rel="noreferrer"
+            target="_blank"
+          >
+            {t("action_feedback")}
+          </a>
+          <a
+            href={links.repo}
+            onClick={() => {
+              trackOutbound("repo", "chapter_footer");
+            }}
+            rel="noreferrer"
+            target="_blank"
+          >
+            {t("action_github")}
+          </a>
+        </div>
       </footer>
     </div>
   );

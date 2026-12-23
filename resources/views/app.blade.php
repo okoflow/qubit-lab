@@ -16,6 +16,10 @@
         @viteReactRefresh
         @vite(['resources/css/app.css', 'resources/js/app.tsx'])
 
+        @if (filled($analyticsTags ?? null))
+            {!! $analyticsTags !!}
+        @endif
+
         <x-inertia::head />
     </head>
 

@@ -30,6 +30,7 @@ export const UnfoldSection = () => {
   return (
     <Scrolly
       grabbable={readout.controlled}
+      id="sphere"
       lines={scene.lines.map((line) => {
         return <Rich key={line} text={line} />;
       })}

@@ -210,7 +210,7 @@ export const GatesChapter = () => {
           <p>{content.notation.check}</p>
         </Reveal>
 
-        <Reveal>
+        <Reveal id="bench">
           <h2 className="section-title">{content.bench.title}</h2>
           <p>{content.bench.circuit}</p>
           <p>{content.bench.text}</p>
@@ -231,7 +231,7 @@ export const GatesChapter = () => {
           </p>
         </Reveal>
 
-        <Reveal>
+        <Reveal id="identity">
           <h2 className="section-title">{content.why.title}</h2>
           {content.why.paragraphs.map((paragraph) => {
             return (

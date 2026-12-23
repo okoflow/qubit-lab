@@ -63,3 +63,32 @@ it('shares the site URL for absolute preview links', function (): void {
     $this->get('/ru/qubit')->assertInertia(fn (AssertableInertia $page): AssertableInertia => $page
         ->where('appUrl', 'https://book.test'));
 });
+
+it('shares outbound book links with every page', function (): void {
+    $this->app->make('config')->set('book.links.repo', 'https://github.com/example/book');
+    $this->app->make('config')->set('book.links.feedback', 'https://example.test/feedback');
+    $this->app->make('config')->set('book.links.updates', 'https://example.test/updates');
+
+    $this->get('/')->assertInertia(fn (AssertableInertia $page): AssertableInertia => $page
+        ->where('links.repo', 'https://github.com/example/book')
+        ->where('links.feedback', 'https://example.test/feedback')
+        ->where('links.updates', 'https://example.test/updates'));
+});
+
+it('injects configured analytics scripts and omits them when empty', function (): void {
+    $this->get('/')
+        ->assertOk()
+        ->assertDontSee('cloudflareinsights.com', false)
+        ->assertDontSee('plausible.io', false);
+
+    $this->app->make('config')->set('book.analytics.script_url', 'https://plausible.io/js/script.js');
+    $this->app->make('config')->set('book.analytics.domain', 'qubit.okoflow.com');
+    $this->app->make('config')->set('book.analytics.cloudflare_token', 'cf-token-123');
+
+    $this->get('/')
+        ->assertOk()
+        ->assertSee('src="https://plausible.io/js/script.js"', false)
+        ->assertSee('data-domain="qubit.okoflow.com"', false)
+        ->assertSee('static.cloudflareinsights.com/beacon.min.js', false)
+        ->assertSee('cf-token-123', false);
+});
