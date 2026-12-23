@@ -41,7 +41,7 @@ export const MeasureChapter = () => {
       <CollapseSection />
 
       <article className="prose">
-        <Reveal>
+        <Reveal id="shots">
           <h2 className="section-title">{content.collapse.title}</h2>
           <p>
             <Rich
@@ -139,7 +139,7 @@ export const MeasureChapter = () => {
           </p>
         </Reveal>
 
-        <Reveal>
+        <Reveal id="converge">
           <h2 className="section-title">{content.converge.title}</h2>
           <p>{content.converge.text}</p>
         </Reveal>

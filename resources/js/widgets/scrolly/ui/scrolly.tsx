@@ -15,6 +15,8 @@ type ScrollyProps = {
   // the scene's running text by line; each line takes one screen of scrolling
   lines: ReactNode[];
   renderStage: (context: StageContext) => ReactNode;
+  // optional anchor for deep links to the scene
+  id?: string;
   // the scene can be grabbed at the end, and the cursor shows it
   grabbable?: boolean;
   // numbers below the text
@@ -24,7 +26,7 @@ type ScrollyProps = {
 // Scrolly spread: the scene sticks full screen with the text beside it. Scrolling steps through its lines:
 // past and current lines are bright, upcoming ones are dimmed. The scene mounts only on the client; its code
 // with three loads as a separate chunk while the text is already readable.
-export const Scrolly = ({ lines, renderStage, grabbable = false, children }: ScrollyProps) => {
+export const Scrolly = ({ lines, renderStage, id, grabbable = false, children }: ScrollyProps) => {
   const ref = useRef<HTMLElement>(null);
   const mounted = useMounted();
   const active = useInView(ref);
@@ -46,6 +48,7 @@ export const Scrolly = ({ lines, renderStage, grabbable = false, children }: Scr
   return (
     <section
       className="scrolly"
+      id={id}
       ref={ref}
       style={{
         blockSize: `${lines.length * 100}svh`,

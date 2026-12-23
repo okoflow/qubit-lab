@@ -40,7 +40,7 @@ export const QubitChapter = () => {
           </p>
         </Reveal>
 
-        <Reveal>
+        <Reveal id="tilt">
           <h2 className="section-title">{content.angle.title}</h2>
           <p>
             <Rich
@@ -67,7 +67,7 @@ export const QubitChapter = () => {
           <p>{content.angle.promise}</p>
         </Reveal>
 
-        <Reveal>
+        <Reveal id="turn">
           <h2 className="section-title">{content.turn.title}</h2>
           <p>{content.turn.intro}</p>
           <p>

@@ -26,6 +26,7 @@ export const GatesSection = () => {
 
   return (
     <Scrolly
+      id="rotations"
       lines={scene.lines.map((line) => {
         return <Rich key={line} text={line} />;
       })}

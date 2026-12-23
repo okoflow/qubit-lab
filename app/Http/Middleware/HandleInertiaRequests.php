@@ -17,6 +17,12 @@ final class HandleInertiaRequests extends Middleware
     public function __construct(
         #[Config('app.url')]
         private readonly string $appUrl,
+        #[Config('book.links.repo')]
+        private readonly string $repoUrl,
+        #[Config('book.links.feedback')]
+        private readonly string $feedbackUrl,
+        #[Config('book.links.updates')]
+        private readonly string $updatesUrl,
     ) {}
 
     /**
@@ -29,6 +35,11 @@ final class HandleInertiaRequests extends Middleware
             ...parent::share($request),
             'locale' => $request->getLocale(),
             'appUrl' => $this->appUrl,
+            'links' => [
+                'repo' => $this->repoUrl,
+                'feedback' => $this->feedbackUrl,
+                'updates' => $this->updatesUrl,
+            ],
         ];
     }
 }

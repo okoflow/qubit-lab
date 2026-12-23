@@ -30,6 +30,11 @@ const render = async (name: string, component: ComponentType, locale: string): P
           errors: {},
           locale,
           appUrl: "https://example.test",
+          links: {
+            repo: "https://github.com/okoflow/qubit-lab",
+            feedback: "https://github.com/okoflow/qubit-lab/issues/new",
+            updates: "https://github.com/okoflow/qubit-lab",
+          },
         },
         url: `/${locale}/${name}`,
         version: null,
